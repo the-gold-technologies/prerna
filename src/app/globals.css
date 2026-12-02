@@ -75,6 +75,13 @@ html {
   scroll-padding-top: 88px;
 }
 
+@layer base {
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+}
+
 body {
   background: var(--color-paper);
   color: var(--color-ink);

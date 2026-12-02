@@ -85,7 +85,7 @@ export default function LifeAreas() {
               <li key={a.id} className="min-w-0">
                 <button
                   onClick={() => openBooking(a.title)}
-                  className="group flex h-full w-full flex-col items-start justify-between gap-6 rounded-3xl border border-line bg-card p-4 text-left transition duration-300 hover:-translate-y-1 hover:border-ink hover:shadow-[0_20px_40px_-24px_rgba(34,26,76,0.4)] sm:gap-10 sm:p-5"
+                  className="group flex h-full w-full cursor-pointer flex-col items-start justify-between gap-6 rounded-3xl border border-line bg-card p-4 text-left transition duration-300 hover:-translate-y-1 hover:border-ink hover:shadow-[0_20px_40px_-24px_rgba(34,26,76,0.4)] sm:gap-10 sm:p-5"
                 >
                   <span className="flex w-full items-start justify-between">
                     <span className="grid h-10 w-10 place-items-center rounded-full bg-sand text-ink transition group-hover:bg-ink group-hover:text-paper sm:h-12 sm:w-12">

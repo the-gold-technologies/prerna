@@ -154,7 +154,7 @@ export default function Journey() {
                   aria-selected={on}
                   aria-controls="journey-panel"
                   onClick={() => select(i)}
-                  className="group relative flex w-[128px] shrink-0 snap-center flex-col items-center px-2 text-center outline-none sm:w-[150px] lg:w-auto"
+                  className="group relative flex w-[128px] shrink-0 snap-center cursor-pointer flex-col items-center px-2 text-center outline-none sm:w-[150px] lg:w-auto"
                 >
                   {/* Connector to the next stage */}
                   {!last && (
@@ -260,7 +260,7 @@ export default function Journey() {
               <div className="mt-8">
                 <button
                   onClick={() => openBooking()}
-                  className="group flex items-center gap-2 rounded-full bg-gold-soft px-7 py-4 font-semibold text-ink transition hover:bg-paper"
+                  className="group flex cursor-pointer items-center gap-2 rounded-full bg-gold-soft px-7 py-4 font-semibold text-ink transition hover:bg-paper"
                 >
                   Begin your journey
                   <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
