@@ -19,19 +19,26 @@ export function LogoMark({ className = "w-9 h-9" }: { className?: string }) {
       className={className}
       aria-hidden="true"
       fill="none"
+      stroke="currentColor"
+      strokeWidth="1.4"
+      strokeLinecap="round"
+      strokeLinejoin="round"
     >
-      <circle
-        cx="24"
-        cy="24"
-        r="22.5"
-        stroke="currentColor"
-        strokeOpacity=".35"
-      />
-      <path d="M24 5 L41 34 H7 Z" stroke="currentColor" strokeOpacity=".45" />
-      <circle cx="24" cy="19" r="8" stroke="currentColor" />
-      <circle cx="19.5" cy="27" r="8" stroke="currentColor" />
-      <circle cx="28.5" cy="27" r="8" stroke="currentColor" />
-      <circle cx="24" cy="24.5" r="2.2" fill="currentColor" />
+      {/* Seven-petal lotus line mark: one centre petal + three on each side */}
+      {/* centre */}
+      <path d="M24 7.5 C19 14.5 19 28 24 36 C29 28 29 14.5 24 7.5 Z" />
+      {/* inner pair */}
+      <path d="M24 36 C17 32 13.5 23 15 12.5 C20 16.5 23 25.5 24 36 Z" />
+      <path d="M24 36 C31 32 34.5 23 33 12.5 C28 16.5 25 25.5 24 36 Z" />
+      {/* middle pair */}
+      <path d="M24 36 C14.5 35 8 28.5 6.5 19 C13 20.5 19 27 24 36 Z" />
+      <path d="M24 36 C33.5 35 40 28.5 41.5 19 C35 20.5 29 27 24 36 Z" />
+      {/* outer low pair */}
+      <path d="M24 36 C14 37.5 6 35 2.5 29.5 C9.5 27.5 17 30 24 36 Z" />
+      <path d="M24 36 C34 37.5 42 35 45.5 29.5 C38.5 27.5 31 30 24 36 Z" />
+      {/* centre vein + water line */}
+      <path d="M24 15 V28" strokeOpacity=".45" strokeWidth="1.1" />
+      <path d="M17 40 C21 41.6 27 41.6 31 40" strokeOpacity=".6" />
     </svg>
   );
 }

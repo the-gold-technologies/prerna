@@ -35,6 +35,18 @@
   --color-spirit-soft: #f6eedb;
 
   --color-dawn: #f1dcb2;
+
+  /* New PRERNA palette (see DESIGN.md) — being rolled out section by section */
+  --color-cream: #fdf3e9;
+  --color-peach-cream: #fdedde;
+  --color-blush: #f2e4e2;
+  --color-glow: #eed1c2;
+  --color-indigo: #221a4c;
+  --color-indigo-deep: #1a1840;
+  --color-violet: #312763;
+  --color-lavender: #604c73;
+  --color-peach-gold: #f4cb9f;
+  --color-sparkle: #deb586;
 }
 
 html {
@@ -188,6 +200,61 @@ h2 em {
 }
 .float {
   animation: float 7s ease-in-out infinite;
+}
+
+/* ---------- Home hero: rotating zodiac chakra ----------
+   .hero-stage reproduces `object-fit: cover` for the 1376×768 hero photo
+   (with a per-breakpoint focal point), so the chakra overlay stays pinned
+   to the wheel in the photo at every screen size. Needs a size container. */
+.hero-stage {
+  --hx: 0.72;
+  --hy: 0.25;
+  --hw: max(100cqw, 100cqh * 1376 / 768);
+  --hh: max(100cqh, 100cqw * 768 / 1376);
+  position: absolute;
+  width: var(--hw);
+  height: var(--hh);
+  left: calc((100cqw - var(--hw)) * var(--hx));
+  top: calc((100cqh - var(--hh)) * var(--hy));
+}
+@media (min-width: 40rem) {
+  .hero-stage {
+    --hx: 0.68;
+    --hy: 0.5;
+  }
+}
+@media (min-width: 64rem) {
+  .hero-stage {
+    --hx: 0.5;
+    --hy: 0.35;
+  }
+}
+/* Layers inside the stage: photo → spinning chakra → woman cut-out.
+   Both overlays share one 660×660 box centred on the wheel in the photo
+   (source photo: 1376×768, wheel centre ≈ 1000.5, 270.5). */
+.hero-chakra,
+.hero-woman {
+  position: absolute;
+  left: calc(671 / 1376 * 100%);
+  top: calc(-59 / 768 * 100%);
+  width: calc(660 / 1376 * 100%);
+  height: calc(640 / 768 * 100%);
+  pointer-events: none;
+}
+/* Static circle mask (fades the wheel into the clouds); only the texture turns. */
+.hero-chakra {
+  -webkit-mask: url("/images/hero-chakra-mask-v3.png") center / 100% 100% no-repeat;
+  mask: url("/images/hero-chakra-mask-v3.png") center / 100% 100% no-repeat;
+}
+.hero-woman {
+  background: url("/images/hero-woman-v3.webp") center / 100% 100% no-repeat;
+}
+.hero-chakra-spin {
+  position: absolute;
+  inset: 0;
+  background: url("/images/hero-chakra-v3.webp") center / 100% 100% no-repeat;
+  animation: spin 75s linear infinite;
+  will-change: transform;
 }
 /* A light that travels along a line, left to right */
 @keyframes travel {
@@ -411,6 +478,7 @@ h2 em {
   .spin-slow,
   .spin-mid,
   .spin-rev,
+  .hero-chakra-spin,
   .twinkle,
   .float,
   .marquee,

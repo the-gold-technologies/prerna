@@ -8,13 +8,14 @@ import { LogoMark } from "./art";
 import { useBooking } from "./BookingProvider";
 
 const LINKS = [
-  { label: "About", href: "/about" },
-  { label: "Consultations", href: "/consultations" },
-  { label: "Report & Journey", href: "/report" },
-  { label: "Free Tools", href: "/free-tools" },
-  { label: "Today's Sky", href: "/today" },
-  { label: "Blog", href: "/blog" },
-  { label: "Contact", href: "/contact" },
+  { label: "Home", href: "/" },
+  { label: "About us", href: "/about" },
+  { label: "Services", href: "/consultations" },
+  { label: "Personalised Report", href: "/report" },
+  // { label: "Free Tools", href: "/free-tools" },
+  // { label: "Today's Sky", href: "/today" },
+  // { label: "Blog", href: "/blog" },
+  { label: "Contact us", href: "/contact" },
 ];
 
 export default function Nav({ overDark = false }: { overDark?: boolean }) {
