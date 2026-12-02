@@ -68,7 +68,7 @@ export function BlogHero() {
                 <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
               </a>
               <Link
-                href="/consultations"
+                href="/service"
                 className="rounded-full border border-ink/25 px-7 py-4 font-semibold transition hover:border-ink hover:bg-card"
               >
                 Book a session

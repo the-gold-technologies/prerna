@@ -14,8 +14,14 @@ export function AboutQuote() {
         &ldquo;
       </span>
       <Sparkle4 className="absolute left-[10%] top-[22%] h-3 w-3" />
-      <Sparkle4 className="absolute right-[12%] top-[30%] h-2.5 w-2.5" delay={1.4} />
-      <Sparkle4 className="absolute bottom-[20%] left-[22%] h-2 w-2" delay={2.2} />
+      <Sparkle4
+        className="absolute right-[12%] top-[30%] h-2.5 w-2.5"
+        delay={1.4}
+      />
+      <Sparkle4
+        className="absolute bottom-[20%] left-[22%] h-2 w-2"
+        delay={2.2}
+      />
       <Reveal className="relative mx-auto max-w-4xl px-5 text-center sm:px-8">
         <LotusDivider onDark className="mb-8" />
         <p className="font-display text-3xl font-normal italic leading-snug sm:text-5xl">

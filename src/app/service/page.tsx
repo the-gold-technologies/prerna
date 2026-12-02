@@ -9,7 +9,7 @@ import {
   LensRows,
   SessionFlow,
   WaysToBegin,
-} from "@/components/consultations";
+} from "@/components/service";
 
 export const metadata: Metadata = {
   title: "Consultations & Services — PRERNA",

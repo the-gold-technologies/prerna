@@ -11,7 +11,7 @@ import { LotusSparkles } from "../shared/Ornaments";
 const LINKS = [
   { label: "Home", href: "/" },
   { label: "About us", href: "/about" },
-  { label: "Services", href: "/consultations" },
+  { label: "Services", href: "/service" },
   { label: "Personalised Report", href: "/report" },
   // { label: "Free Tools", href: "/free-tools" },
   // { label: "Today's Sky", href: "/today" },

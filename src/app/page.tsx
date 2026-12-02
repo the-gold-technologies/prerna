@@ -16,15 +16,20 @@ export default function HomePage() {
     <BookingProvider>
       <Nav />
       <main>
+        {/* 1. Who we are */}
         <Hero />
         <About />
+        {/* 2. Meet the visitor where they are, then show the three paths */}
+        <LifeAreas />
         <Paths />
+        {/* 3. How it works and where it leads */}
         <HowItWorks />
+        <Journey />
+        {/* 4. The two ways to begin: premium report, then a free first step */}
+        <Report />
         <div className="h-24 lg:h-32" />
         <FreeInsight />
-        <LifeAreas />
-        <Journey />
-        <Report />
+        {/* 5. Remove doubts, then invite */}
         <Faq />
         <Closing />
       </main>

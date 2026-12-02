@@ -1,7 +1,10 @@
-import React from "react";
+"use client";
+
+import React, { useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowDown } from "lucide-react";
+import { gsap, useGSAP, MOTION_OK } from "@/lib/gsap";
 
 /* ------------------------------------------------------------------
    Home hero — cream sky, woman in profile with a deep-indigo zodiac
@@ -20,7 +23,7 @@ function Sparkle({
   return (
     <svg
       viewBox="0 0 20 20"
-      className={`twinkle absolute text-sparkle ${className}`}
+      className={`hero-sparkle twinkle absolute text-sparkle ${className}`}
       style={{ animationDelay: `${delay}s` }}
       aria-hidden="true"
     >
@@ -32,16 +35,91 @@ function Sparkle({
   );
 }
 
+const LINES = ["Discover.", "Understand.", "Transform."];
+
 export default function Hero() {
+  const root = useRef<HTMLElement>(null);
+
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+      mm.add(MOTION_OK, () => {
+        const q = gsap.utils.selector(root);
+
+        // Intro: background settles, headline lines rise out of their masks,
+        // then the copy, buttons and scroll button follow.
+        gsap.set(q("[data-hero-intro]"), { visibility: "visible" });
+        const tl = gsap.timeline({ defaults: { ease: "power4.out" } });
+        tl.from(
+          q(".hero-bg"),
+          { scale: 1.18, duration: 2.4, ease: "power2.out" },
+          0
+        )
+          .from(
+            q(".hero-line"),
+            { yPercent: 110, duration: 1.3, stagger: 0.12 },
+            0.25
+          )
+          .from(
+            q(".hero-fade"),
+            { autoAlpha: 0, y: 26, duration: 1, stagger: 0.12 },
+            0.85
+          )
+          .from(
+            q(".hero-sparkle"),
+            {
+              scale: 0, // opacity is owned by the CSS twinkle
+              duration: 0.8,
+              stagger: 0.1,
+              ease: "back.out(2)",
+            },
+            1
+          )
+          .from(
+            q(".hero-scroll"),
+            { autoAlpha: 0, duration: 0.8 }, // transform is owned by CSS float
+            1.3
+          );
+
+        // Scroll away: copy drifts up and fades, background eases down.
+        const st = {
+          trigger: root.current,
+          start: "top top",
+          end: "bottom top",
+          scrub: true,
+        };
+        gsap.to(q(".hero-copy"), {
+          yPercent: -18,
+          autoAlpha: 0.15,
+          ease: "none",
+          scrollTrigger: st,
+        });
+        gsap.fromTo(
+          q(".hero-bg"),
+          { yPercent: 0 },
+          {
+            yPercent: 8,
+            ease: "none",
+            immediateRender: false,
+            scrollTrigger: st,
+          }
+        );
+      });
+      return () => mm.revert();
+    },
+    { scope: root }
+  );
+
   return (
     <section
+      ref={root}
       id="top"
       className="relative isolate flex min-h-[700px] flex-col overflow-hidden bg-cream sm:min-h-[760px] lg:h-screen lg:max-h-[980px]"
     >
       {/* Background photo: woman in profile with zodiac halo & lotus on mist.
           The stage mirrors object-cover so the rotating chakra stays locked
           onto the wheel in the photo, behind the woman. */}
-      <div className="absolute inset-0 -z-20 overflow-hidden [container-type:size]">
+      <div className="hero-bg absolute inset-0 -z-20 overflow-hidden [container-type:size]">
         <div className="hero-stage">
           <Image
             src="/images/hero-prerna-bg2.jpg"
@@ -80,27 +158,24 @@ export default function Hero() {
 
       {/* Content */}
       <div className="relative mx-auto flex w-full max-w-7xl flex-1 items-start px-6 pb-32 pt-28 sm:px-8 sm:pb-32 sm:pt-32 lg:items-center lg:pb-24 lg:pt-32">
-        <div className="max-w-xl">
-          <h1 className="rise font-display text-[2.65rem] font-normal leading-[1.02] tracking-[-0.01em] text-indigo sm:text-7xl lg:text-[5.6rem]">
-            Discover.
-            <br />
-            Understand.
-            <br />
-            Transform.
+        <div className="hero-copy max-w-xl" data-hero-intro>
+          <h1 className="font-display text-[2.65rem] font-normal leading-[1.02] tracking-[-0.01em] text-indigo sm:text-7xl lg:text-[5.6rem]">
+            {LINES.map((line) => (
+              <span
+                key={line}
+                className="-mb-[0.12em] block overflow-hidden pb-[0.12em]"
+              >
+                <span className="hero-line block">{line}</span>
+              </span>
+            ))}
           </h1>
 
-          <p
-            className="rise mt-5 max-w-[16.5rem] text-[15px] leading-relaxed text-indigo/85 sm:mt-6 sm:max-w-md sm:text-[17px] lg:mt-8 lg:text-lg"
-            style={{ animationDelay: "120ms" }}
-          >
+          <p className="hero-fade mt-5 max-w-[16.5rem] text-[15px] leading-relaxed text-indigo/85 sm:mt-6 sm:max-w-md sm:text-[17px] lg:mt-8 lg:text-lg">
             A holistic journey of self-discovery through the wisdom of
             Astrology, the depth of Psychology and the light of Spirituality.
           </p>
 
-          <div
-            className="rise mt-7 flex flex-col items-start gap-3 sm:mt-9 sm:flex-row sm:items-center sm:gap-4 lg:mt-11"
-            style={{ animationDelay: "220ms" }}
-          >
+          <div className="hero-fade mt-7 flex flex-col items-start gap-3 sm:mt-9 sm:flex-row sm:items-center sm:gap-4 lg:mt-11">
             <Link
               href="/report"
               className="group inline-flex min-w-[14.5rem] items-center justify-center gap-2.5 rounded-full bg-indigo px-7 py-3.5 text-sm font-semibold text-cream shadow-[0_18px_40px_-18px_rgba(34,26,76,0.75)] transition hover:bg-violet sm:min-w-0 sm:px-8 sm:py-4 sm:text-base"
@@ -109,7 +184,7 @@ export default function Hero() {
               <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
             </Link>
             <Link
-              href="/consultations"
+              href="/service"
               className="inline-flex min-w-[14.5rem] items-center justify-center rounded-full border border-indigo/80 bg-cream/40 px-7 py-[13px] text-sm font-medium text-indigo backdrop-blur-sm transition hover:bg-cream/80 sm:min-w-0 sm:px-8 sm:py-[15px] sm:text-base"
             >
               Explore Our Services
@@ -122,7 +197,8 @@ export default function Hero() {
       <a
         href="#about"
         aria-label="Scroll down to learn about PRERNA"
-        className="float absolute bottom-6 left-1/2 z-10 grid h-14 w-14 -translate-x-1/2 place-items-center rounded-full bg-cream/85 text-indigo shadow-[0_10px_30px_-12px_rgba(34,26,76,0.45)] ring-1 ring-white/70 backdrop-blur transition hover:bg-cream"
+        data-hero-intro
+        className="hero-scroll float absolute bottom-6 left-1/2 z-10 grid h-14 w-14 -translate-x-1/2 place-items-center rounded-full bg-cream/85 text-indigo shadow-[0_10px_30px_-12px_rgba(34,26,76,0.45)] ring-1 ring-white/70 backdrop-blur transition-colors hover:bg-cream"
       >
         <ArrowDown className="h-5 w-5" strokeWidth={1.5} />
       </a>

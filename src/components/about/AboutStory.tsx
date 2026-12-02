@@ -25,7 +25,10 @@ const STORY = [
 
 export function AboutStory() {
   return (
-    <section id="story" className="scroll-mt-24 bg-card py-24 lg:py-32 relative isolate overflow-clip">
+    <section
+      id="story"
+      className="scroll-mt-24 bg-card py-24 lg:py-32 relative isolate overflow-clip"
+    >
       <Leaves variant="diagonal" />
       <div className="mx-auto grid max-w-7xl items-start gap-14 px-5 sm:px-8 lg:grid-cols-12 lg:gap-20">
         <Reveal className="lg:sticky lg:top-28 lg:col-span-5">

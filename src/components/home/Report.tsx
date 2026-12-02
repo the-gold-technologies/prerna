@@ -68,7 +68,10 @@ export default function Report() {
   };
 
   return (
-    <section id="report" className="overflow-hidden bg-card py-24 lg:py-32 relative isolate">
+    <section
+      id="report"
+      className="overflow-hidden bg-card py-24 lg:py-32 relative isolate"
+    >
       <Leaves variant="diagonal" />
       <div className="mx-auto grid max-w-7xl items-center gap-16 px-5 sm:px-8 lg:grid-cols-12 lg:gap-20">
         {/* Report card (left on desktop, below the copy on mobile) */}

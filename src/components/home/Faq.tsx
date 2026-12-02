@@ -45,7 +45,10 @@ export default function Faq({
   };
 
   return (
-    <section id="faq" className="mx-auto max-w-7xl px-5 py-24 sm:px-8 lg:py-32 relative isolate overflow-clip">
+    <section
+      id="faq"
+      className="mx-auto max-w-7xl px-5 py-24 sm:px-8 lg:py-32 relative isolate overflow-clip"
+    >
       <Leaves variant="bottom" />
       <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20 items-start">
         {/* Sticky Left Column */}

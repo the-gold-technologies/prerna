@@ -130,9 +130,15 @@ export function LotusDivider({
       className={`pointer-events-none flex items-center justify-center gap-4 ${className}`}
       aria-hidden="true"
     >
-      <span className={`h-px w-16 bg-gradient-to-r from-transparent sm:w-24 ${line}`} />
-      <LogoMark className={`h-9 w-9 ${onDark ? "text-sparkle" : "text-gold"}`} />
-      <span className={`h-px w-16 bg-gradient-to-l from-transparent sm:w-24 ${line}`} />
+      <span
+        className={`h-px w-16 bg-gradient-to-r from-transparent sm:w-24 ${line}`}
+      />
+      <LogoMark
+        className={`h-9 w-9 ${onDark ? "text-sparkle" : "text-gold"}`}
+      />
+      <span
+        className={`h-px w-16 bg-gradient-to-l from-transparent sm:w-24 ${line}`}
+      />
     </div>
   );
 }

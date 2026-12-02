@@ -6,6 +6,7 @@ import { ArrowRight, Check, ChevronRight } from "lucide-react";
 import { LogoMark } from "./art";
 import Reveal from "./Reveal";
 import { BotanicalBranch } from "../shared/Ornaments";
+import Wordmark from "../shared/Wordmark";
 import { useBooking } from "./BookingProvider";
 
 const FOOTER = [
@@ -14,7 +15,7 @@ const FOOTER = [
     links: [
       { label: "Home", href: "/" },
       { label: "About us", href: "/about" },
-      { label: "Services", href: "/consultations" },
+      { label: "Services", href: "/service" },
       { label: "Personalised Report", href: "/report" },
       { label: "Three paths", href: "/#paths" },
     ],
@@ -35,7 +36,7 @@ const FOOTER = [
     links: [
       { label: "Contact us", href: "/contact" },
       { label: "FAQ", href: "/#faq" },
-      { label: "Book a session", href: "/consultations" },
+      { label: "Book a session", href: "/service" },
     ],
   },
 ];
@@ -152,10 +153,13 @@ export default function Closing({ showCta = true }: { showCta?: boolean }) {
       {/* Final CTA — "Your journey inward begins with one small step." */}
       {showCta && (
         <section className="relative isolate overflow-hidden bg-card py-28 lg:py-36">
-          {/* Lotus mark behind the copy */}
-          <LogoMark
-            className="pointer-events-none absolute left-1/2 top-1/2 -z-10 h-56 w-56 -translate-x-1/2 -translate-y-1/2 text-gold/[0.16] sm:h-80 sm:w-80 lg:h-[26rem] lg:w-[26rem]"
-          />
+          {/* "Prerna" in Devanagari, faint behind the copy */}
+          <span
+            aria-hidden
+            className="pointer-events-none absolute left-1/2 top-1/2 -z-10 -translate-x-1/2 -translate-y-1/2 select-none whitespace-nowrap text-[11rem] font-semibold leading-none text-gold/[0.11] sm:text-[20rem] lg:text-[26rem]"
+          >
+            प्रेरणा
+          </span>
           {/* Small leaf branches in the bottom-left and bottom-right corners */}
           <BotanicalBranch className="absolute -bottom-3 -left-2 -z-10 w-16 opacity-70 sm:w-20 lg:w-24" />
           <BotanicalBranch
@@ -168,8 +172,7 @@ export default function Closing({ showCta = true }: { showCta?: boolean }) {
               <br className="hidden sm:block" /> with one small step.
             </h2>
             <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-ink-2">
-              Explore yourself. Understand your patterns. Discover your
-              purpose.
+              Explore yourself. Understand your patterns. Discover your purpose.
             </p>
             <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
               <Link
@@ -191,8 +194,16 @@ export default function Closing({ showCta = true }: { showCta?: boolean }) {
         </section>
       )}
 
-      <footer className="border-t border-gold/25 bg-indigo text-cream print:hidden">
-        <div className="mx-auto max-w-7xl px-6 py-14 sm:px-8 lg:py-16">
+      <footer className="relative isolate overflow-hidden border-t border-gold/25 bg-indigo text-cream print:hidden">
+        {/* Full-width gold PRERNA watermark, aligned to the content column;
+            letters rise in as the footer scrolls into view */}
+        <div className="absolute inset-x-0 bottom-0 -z-10">
+          <div className="mx-auto max-w-7xl px-6 sm:px-8">
+            <Wordmark text="PRERNA" className="text-cream/[0.06]" />
+          </div>
+        </div>
+
+        <div className="relative mx-auto max-w-7xl px-6 pt-14 sm:px-8 lg:pt-16">
           <div className="grid gap-10 lg:grid-cols-[1.35fr_1.65fr_1.15fr] lg:gap-12">
             {/* Brand + Mission + Socials */}
             <div>
@@ -314,7 +325,7 @@ export default function Closing({ showCta = true }: { showCta?: boolean }) {
           </div>
 
           {/* Bottom Legal & Copyright */}
-          <div className="mt-12 border-t border-cream/15 pt-8 text-center">
+          <div className="mt-20 border-t border-cream/15 py-8 text-center md:mt-32">
             <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-xs text-cream/80 sm:text-sm">
               {LEGAL_LINKS.map((l, i) => (
                 <React.Fragment key={l.href}>

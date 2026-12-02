@@ -27,52 +27,54 @@ celestial.
 
 ### Light surfaces (most of the site)
 
-| Token | Hex | Source | Use |
-|---|---|---|---|
-| `cream` | `#FDF3E9` | sampled | Main page background |
-| `cream-2` | `#FEF0E3` | sampled | Menu sheet, alternate section background |
-| `peach-cream` | `#FDEDDE` | sampled | Top of hero, warm gradients |
-| `sand` | `#FAEBD8` | sampled | Bottom waves, soft dividers |
-| `blush` | `#F2E4E2` | sampled | Question/list cards (pink-lavender tint) |
-| `blush-2` | `#F9EAE5` | sampled | Service and report cards |
-| `glow` | `#EED1C2` | sampled | Warm glow behind hero imagery, mist |
-| `line` | `#EADBD2` | derived | Hairline borders on cards |
+| Token         | Hex       | Source  | Use                                      |
+| ------------- | --------- | ------- | ---------------------------------------- |
+| `cream`       | `#FDF3E9` | sampled | Main page background                     |
+| `cream-2`     | `#FEF0E3` | sampled | Menu sheet, alternate section background |
+| `peach-cream` | `#FDEDDE` | sampled | Top of hero, warm gradients              |
+| `sand`        | `#FAEBD8` | sampled | Bottom waves, soft dividers              |
+| `blush`       | `#F2E4E2` | sampled | Question/list cards (pink-lavender tint) |
+| `blush-2`     | `#F9EAE5` | sampled | Service and report cards                 |
+| `glow`        | `#EED1C2` | sampled | Warm glow behind hero imagery, mist      |
+| `line`        | `#EADBD2` | derived | Hairline borders on cards                |
 
 ### Midnight (dark sections, primary buttons, text)
 
-| Token | Hex | Source | Use |
-|---|---|---|---|
-| `indigo` | `#221A4C` | sampled | **Primary colour.** Filled buttons, headings, footer background |
-| `indigo-deep` | `#1A1840` | sampled | Darkest part of dark-panel gradients |
-| `indigo-2` | `#2C235A` | sampled | Lighter part of dark panels |
-| `violet` | `#312763` | sampled | Zodiac/astrology image tiles, celestial circles |
-| `lavender` | `#604C73` | sampled | Misty violet inside illustrations and the hero halo |
+| Token         | Hex       | Source  | Use                                                             |
+| ------------- | --------- | ------- | --------------------------------------------------------------- |
+| `indigo`      | `#221A4C` | sampled | **Primary colour.** Filled buttons, headings, footer background |
+| `indigo-deep` | `#1A1840` | sampled | Darkest part of dark-panel gradients                            |
+| `indigo-2`    | `#2C235A` | sampled | Lighter part of dark panels                                     |
+| `violet`      | `#312763` | sampled | Zodiac/astrology image tiles, celestial circles                 |
+| `lavender`    | `#604C73` | sampled | Misty violet inside illustrations and the hero halo             |
 
 ### Gold & peach (accents)
 
-| Token | Hex | Source | Use |
-|---|---|---|---|
-| `peach-gold` | `#F4CB9F` | sampled | Filled button on dark panels ("Begin Your Journey") |
-| `peach-glow` | `#F6D0A4` | sampled | Lotus glow, warm highlights on dark |
-| `gold` | `#DEB586` | sampled | Sparkles ✦, lotus line-icon, thin ornaments **on dark only** |
-| `gold-deep` | `#9A6A34` | derived | Gold text or icons on light backgrounds (meets contrast) |
+| Token        | Hex       | Source  | Use                                                          |
+| ------------ | --------- | ------- | ------------------------------------------------------------ |
+| `peach-gold` | `#F4CB9F` | sampled | Filled button on dark panels ("Begin Your Journey")          |
+| `peach-glow` | `#F6D0A4` | sampled | Lotus glow, warm highlights on dark                          |
+| `gold`       | `#DEB586` | sampled | Sparkles ✦, lotus line-icon, thin ornaments **on dark only** |
+| `gold-deep`  | `#9A6A34` | derived | Gold text or icons on light backgrounds (meets contrast)     |
 
 ### Text
 
-| Token | Hex | Source | Use |
-|---|---|---|---|
-| `ink` | `#221A4C` | sampled (same as indigo) | Headings, card titles, primary text |
-| `ink-2` | `#4A4363` | derived | Body copy |
-| `ink-3` | `#7A7290` | derived | Captions, helper text, placeholders |
-| `on-dark` | `#FDF3E9` | = cream | Text on indigo |
-| `on-dark-2` | `rgba(253,243,233,0.75)` | derived | Secondary text on indigo |
+| Token       | Hex                      | Source                   | Use                                 |
+| ----------- | ------------------------ | ------------------------ | ----------------------------------- |
+| `ink`       | `#221A4C`                | sampled (same as indigo) | Headings, card titles, primary text |
+| `ink-2`     | `#4A4363`                | derived                  | Body copy                           |
+| `ink-3`     | `#7A7290`                | derived                  | Captions, helper text, placeholders |
+| `on-dark`   | `#FDF3E9`                | = cream                  | Text on indigo                      |
+| `on-dark-2` | `rgba(253,243,233,0.75)` | derived                  | Secondary text on indigo            |
 
 ### Ratio guide
+
 About 70% cream/blush surfaces, 20% indigo (text, buttons, one or two dark
 bands), 10% peach/gold accents. Gold is jewellery: use it only for small
 touches, never large fills, except the peach button on dark.
 
 ### Gradients
+
 - **Hero / page wash:** `linear-gradient(180deg, #FDEDDE 0%, #FDF3E9 45%, #F2E4E2 100%)`
 - **Glow orb behind imagery:** `radial-gradient(circle, #EED1C2 0%, transparent 70%)`
 - **Dark panel:** `linear-gradient(180deg, #2C235A 0%, #221A4C 55%, #1A1840 100%)`, with tiny gold stars and a glowing lotus at the bottom.
@@ -81,12 +83,13 @@ touches, never large fills, except the peach button on dark.
 
 ## 3. Typography
 
-| Role | Font | Style |
-|---|---|---|
+| Role               | Font                                                          | Style                                                                               |
+| ------------------ | ------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
 | Display / headings | **Cormorant Garamond** (already loaded as `--font-cormorant`) | Regular 400 (not bold), high-contrast serif, tight leading 1.05–1.15, sentence case |
-| Body / UI | **Plus Jakarta Sans** (already loaded as `--font-jakarta`) | 400 body, 500–600 for card titles and buttons |
+| Body / UI          | **Plus Jakarta Sans** (already loaded as `--font-jakarta`)    | 400 body, 500–600 for card titles and buttons                                       |
 
 Rules seen in the mockups:
+
 - Headings are **large, light and centred** on most sections. The hero is left-aligned.
 - Hero headline uses stacked one-word lines ending in full stops:
   "Discover. / Understand. / Transform."
@@ -121,6 +124,7 @@ Approximate desktop scale: H1 72–96px · H2 48–60px · H3 24–28px · body 
 ## 5. Components (as drawn in the mockups)
 
 ### Header / Nav
+
 - Lotus line-logo (gold/indigo) + "PRERNA" serif wordmark on the left. Hamburger
   (3 thin lines) on the right on mobile.
 - Transparent over the cream hero. On scroll it becomes cream with blur and a hairline bottom border.
@@ -131,24 +135,27 @@ Approximate desktop scale: H1 72–96px · H2 48–60px · H3 24–28px · body 
   Extra pages (Free Tools, Today's Sky, Blog, etc.) stay hidden (commented out).
 
 ### Buttons
-| Variant | Look | Example |
-|---|---|---|
-| Primary (light bg) | Indigo `#221A4C` fill, cream text, pill, trailing `→` | "Begin Your Journey →" |
-| Secondary (light bg) | Transparent, 1px indigo border, indigo text, pill | "Explore Our Services" |
-| Primary (dark bg) | Peach-gold `#F4CB9F` fill, indigo text, pill, `→` | "Begin Your Journey →" |
-| Secondary (dark bg) | Transparent, 1px cream border, cream text, pill | "Book a Consultation" |
-| Text link | Indigo semibold small text + `→` | "Explore More →", "Know More →" |
+
+| Variant              | Look                                                  | Example                         |
+| -------------------- | ----------------------------------------------------- | ------------------------------- |
+| Primary (light bg)   | Indigo `#221A4C` fill, cream text, pill, trailing `→` | "Begin Your Journey →"          |
+| Secondary (light bg) | Transparent, 1px indigo border, indigo text, pill     | "Explore Our Services"          |
+| Primary (dark bg)    | Peach-gold `#F4CB9F` fill, indigo text, pill, `→`     | "Begin Your Journey →"          |
+| Secondary (dark bg)  | Transparent, 1px cream border, cream text, pill       | "Book a Consultation"           |
+| Text link            | Indigo semibold small text + `→`                      | "Explore More →", "Know More →" |
 
 Arrows are thin (`lucide ArrowRight`, stroke about 1.5). Buttons have medium weight
 text, about 15–16px, padding about 14px × 28px.
 
 ### Question / list card ("Do any of these feel familiar?")
+
 Full-width blush card, rounded about 20px, laid out as:
 `[ line icon, indigo, no fill ]  Title (semibold) / question (small, ink-2)  [ › chevron ]`.
 Items: Relationships ♡, Career & Purpose 💼, Understanding Myself 🧠,
 Recurring Patterns ↻, Self-Worth ✦, Inner Growth ☀.
 
 ### Service card
+
 Horizontal on mobile: **image tile left (≈40%) + text right**. Title in sans
 semibold 2 lines ("Astrology & / AstroTherapy"), a short description, then "Explore More →".
 Three services: **Astrology & AstroTherapy** (indigo zodiac wheel tile),
@@ -156,10 +163,12 @@ Three services: **Astrology & AstroTherapy** (indigo zodiac wheel tile),
 Self-Discovery** (glowing pink lotus). On desktop it can become 3 vertical cards.
 
 ### Report / tool card
+
 Like the service card but compact: square indigo/zodiac thumbnail (rounded 16px) +
 title + one-line description + `→` on the right.
 
 ### About block
+
 Centred serif title, a two-line bold subtitle ("A deeper understanding. / A more
 conscious you."), a paragraph, then a **3-circle Venn**
 (Astrology ✦ top, Psychology 🧠 bottom-left, Spirituality 🪷 bottom-right,
@@ -168,12 +177,14 @@ Then a founder card: round photo, "With love and purpose," name, role, "Know Mor
 Thin golden leaf/branch line-art decorates the corners.
 
 ### Dark CTA band
+
 Indigo gradient panel, gold lotus line-icon at the top, centred cream serif
 headline "Your journey inward begins with one small step.", a sub-line, a peach
 primary and an outline secondary button, a glowing lotus on water at the bottom,
 and scattered tiny gold stars.
 
 ### Footer
+
 Indigo background. Lotus logo + "PRERNA" + "Purpose • Presence • Peace", a
 one-line mission, social icons (Instagram, YouTube, WhatsApp, LinkedIn) as thin
 white line icons, accordion rows **Explore / Resources / Connect** with `›`
@@ -203,6 +214,7 @@ divided by hairlines (on desktop these become columns), a newsletter field
 ## 7. Motion
 
 Gentle and slow, never bouncy.
+
 - Fade-up on scroll (about 0.8s, ease-out, small 20–30px rise).
 - Zodiac wheel rotates very slowly (60–90s per turn).
 - Stars twinkle (opacity 0.3 ↔ 1, about 4s).
@@ -216,6 +228,7 @@ Gentle and slow, never bouncy.
 
 Warm, inviting, reflective second person. Short sentences. Questions that
 mirror the user's inner thoughts.
+
 - Hero: "Discover. Understand. Transform." + "A holistic journey of
   self-discovery through the wisdom of Astrology, the depth of Psychology and
   the light of Spirituality."
@@ -236,7 +249,9 @@ existing names to match, e.g. `paper` → cream, `ink` → indigo):
 ```css
 @theme inline {
   --font-display: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
-  --font-sans: var(--font-jakarta), "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans:
+    var(--font-jakarta), "Plus Jakarta Sans", ui-sans-serif, system-ui,
+    sans-serif;
 
   /* light surfaces */
   --color-cream: #fdf3e9;
