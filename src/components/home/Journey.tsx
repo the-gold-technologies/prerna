@@ -120,7 +120,7 @@ export default function Journey() {
           <Sparkles className="h-3.5 w-3.5" />
           The self-discovery journey
         </span>
-        <h2 className="mt-6 font-display text-5xl font-light leading-[1.02] sm:text-7xl">
+        <h2 className="mt-6 font-display text-5xl font-normal leading-[1.02] sm:text-7xl">
           Six steps <em>inward.</em>
         </h2>
         <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-ink-2">
@@ -181,7 +181,7 @@ export default function Journey() {
                   <span
                     className={`relative grid h-14 w-14 place-items-center rounded-full transition-all duration-700 group-focus-visible:ring-2 group-focus-visible:ring-gold group-focus-visible:ring-offset-4 group-focus-visible:ring-offset-paper ${
                       on
-                        ? "bg-ink text-gold-soft shadow-[0_10px_24px_-10px_rgba(28,24,68,0.6)]"
+                        ? "bg-ink text-gold-soft shadow-[0_10px_24px_-10px_rgba(34,26,76,0.6)]"
                         : done
                           ? "border border-gold/50 bg-card text-gold-deep"
                           : "border border-line bg-card text-ink-3 group-hover:border-gold/60 group-hover:text-gold-deep"
@@ -209,7 +209,7 @@ export default function Journey() {
       <div className="px-3 sm:px-5">
         <Reveal
           delay={150}
-          className="mx-auto max-w-[1400px] rounded-[36px] border border-gold/25 bg-card p-2.5 shadow-[0_40px_90px_-50px_rgba(28,24,68,0.35)] sm:rounded-[48px] sm:p-3.5"
+          className="mx-auto max-w-[1400px] rounded-[36px] border border-gold/25 bg-card p-2.5 shadow-[0_40px_90px_-50px_rgba(34,26,76,0.35)] sm:rounded-[48px] sm:p-3.5"
         >
           <div className="relative min-h-[640px] overflow-hidden rounded-[28px] bg-sand sm:aspect-[21/9] sm:min-h-[560px] sm:rounded-[38px]">
             {STAGES.map((st, i) => (

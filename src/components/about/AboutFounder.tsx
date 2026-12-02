@@ -3,9 +3,10 @@
 import React from "react";
 import Image from "next/image";
 import Reveal from "../home/Reveal";
+import { Leaves } from "../shared/Ornaments";
 
 const eyebrow =
-  "text-xs font-semibold uppercase tracking-[0.28em] text-gold-deep";
+  "text-xs font-semibold uppercase tracking-[0.28em] text-gold-deep eyebrow-lotus";
 
 const GUIDES = [
   {
@@ -27,7 +28,8 @@ const GUIDES = [
 
 export function AboutFounder() {
   return (
-    <section className="bg-sand/60 py-24 lg:py-32">
+    <section className="bg-sand/60 py-24 lg:py-32 relative isolate overflow-hidden">
+      <Leaves variant="diagonal" />
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="grid items-center gap-14 lg:grid-cols-12 lg:gap-20">
           <Reveal className="lg:col-span-5">
@@ -45,7 +47,7 @@ export function AboutFounder() {
 
           <Reveal delay={120} className="lg:col-span-7">
             <p className={eyebrow}>From the founder&apos;s desk</p>
-            <h2 className="mt-4 font-display text-4xl font-light leading-[1.1] sm:text-5xl">
+            <h2 className="mt-4 font-display text-4xl font-normal leading-[1.1] sm:text-5xl">
               &ldquo;Guidance should leave you{" "}
               <em className="text-astro">clearer</em>, never more afraid.&rdquo;
             </h2>

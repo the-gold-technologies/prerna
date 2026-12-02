@@ -3,9 +3,10 @@
 import React from "react";
 import Image from "next/image";
 import Reveal from "../home/Reveal";
+import { Leaves } from "../shared/Ornaments";
 
 const eyebrow =
-  "text-xs font-semibold uppercase tracking-[0.28em] text-gold-deep";
+  "text-xs font-semibold uppercase tracking-[0.28em] text-gold-deep eyebrow-lotus";
 
 const STORY = [
   {
@@ -24,7 +25,8 @@ const STORY = [
 
 export function AboutStory() {
   return (
-    <section id="story" className="scroll-mt-24 bg-card py-24 lg:py-32">
+    <section id="story" className="scroll-mt-24 bg-card py-24 lg:py-32 relative isolate overflow-clip">
+      <Leaves variant="diagonal" />
       <div className="mx-auto grid max-w-7xl items-start gap-14 px-5 sm:px-8 lg:grid-cols-12 lg:gap-20">
         <Reveal className="lg:sticky lg:top-28 lg:col-span-5">
           <div className="relative overflow-hidden rounded-[28px]">
@@ -45,7 +47,7 @@ export function AboutStory() {
 
         <Reveal delay={120} className="lg:col-span-7">
           <p className={eyebrow}>Why PRERNA exists</p>
-          <h2 className="mt-4 font-display text-4xl font-light leading-[1.08] sm:text-5xl lg:text-[3.5rem]">
+          <h2 className="mt-4 font-display text-4xl font-normal leading-[1.08] sm:text-5xl lg:text-[3.5rem]">
             One question.{" "}
             <em className="text-astro">Three ways of seeing it.</em>
           </h2>

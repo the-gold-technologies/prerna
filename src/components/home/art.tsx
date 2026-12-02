@@ -128,7 +128,7 @@ export function CelestialScene({ className = "" }: { className?: string }) {
           stroke="#fff3da"
           strokeOpacity=".28"
         />
-        <circle cx="90" cy="208" r="4" fill="#e8d3a2" />
+        <circle cx="90" cy="208" r="4" fill="#f3dcc4" />
         <circle cx="356" cy="318" r="2.5" fill="#fff3da" />
       </g>
       <g className="spin-mid" style={{ transformOrigin: "200px 318px" }}>
@@ -403,15 +403,15 @@ export function NumberRing({
     >
       <defs>
         <radialGradient id={`orb-${uid}`} cx=".5" cy=".5" r=".5">
-          <stop offset="0" stopColor="#e8d3a2" stopOpacity=".38" />
-          <stop offset=".55" stopColor="#b8892f" stopOpacity=".12" />
-          <stop offset="1" stopColor="#b8892f" stopOpacity="0" />
+          <stop offset="0" stopColor="#f3dcc4" stopOpacity=".38" />
+          <stop offset=".55" stopColor="#c4935e" stopOpacity=".12" />
+          <stop offset="1" stopColor="#c4935e" stopOpacity="0" />
         </radialGradient>
       </defs>
 
       {/* outer tick dial */}
       <g className="spin-slow" style={{ transformOrigin: `${c}px ${c}px` }}>
-        <circle cx={c} cy={c} r="168" stroke="#e8d3a2" strokeOpacity=".18" />
+        <circle cx={c} cy={c} r="168" stroke="#f3dcc4" strokeOpacity=".18" />
         {Array.from({ length: 72 }, (_, i) => {
           const a = (i / 72) * Math.PI * 2;
           const long = i % 8 === 0;
@@ -424,7 +424,7 @@ export function NumberRing({
               y1={(c + Math.sin(a) * r1).toFixed(2)}
               x2={(c + Math.cos(a) * r2).toFixed(2)}
               y2={(c + Math.sin(a) * r2).toFixed(2)}
-              stroke="#e8d3a2"
+              stroke="#f3dcc4"
               strokeOpacity={long ? 0.55 : 0.22}
             />
           );
@@ -432,13 +432,13 @@ export function NumberRing({
       </g>
 
       {/* number ring */}
-      <circle cx={c} cy={c} r={R} stroke="#e8d3a2" strokeOpacity=".28" />
+      <circle cx={c} cy={c} r={R} stroke="#f3dcc4" strokeOpacity=".28" />
 
       {/* nine-point star */}
       <g className="spin-rev" style={{ transformOrigin: `${c}px ${c}px` }}>
         <polygon
           points={star}
-          stroke="#e8d3a2"
+          stroke="#f3dcc4"
           strokeOpacity=".16"
           strokeLinejoin="round"
         />
@@ -446,7 +446,7 @@ export function NumberRing({
           cx={c}
           cy={c}
           r="100"
-          stroke="#e8d3a2"
+          stroke="#f3dcc4"
           strokeOpacity=".1"
           strokeDasharray="2 5"
         />
@@ -461,8 +461,8 @@ export function NumberRing({
         className="orb-pulse"
         style={{ transformOrigin: `${c}px ${c}px` }}
       />
-      <circle cx={c} cy={c} r="62" stroke="#e8d3a2" strokeOpacity=".35" />
-      <circle cx={c} cy={c} r="56" fill="#1c1844" fillOpacity=".55" />
+      <circle cx={c} cy={c} r="62" stroke="#f3dcc4" strokeOpacity=".35" />
+      <circle cx={c} cy={c} r="56" fill="#221a4c" fillOpacity=".55" />
 
       {/* line to the active number */}
       {activePt && (
@@ -471,7 +471,7 @@ export function NumberRing({
           y1={c}
           x2={activePt[0].toFixed(2)}
           y2={activePt[1].toFixed(2)}
-          stroke="#e8d3a2"
+          stroke="#f3dcc4"
           strokeOpacity=".5"
           strokeDasharray="3 4"
         />
@@ -493,7 +493,7 @@ export function NumberRing({
                 cx={x.toFixed(2)}
                 cy={y.toFixed(2)}
                 r="24"
-                stroke="#e8d3a2"
+                stroke="#f3dcc4"
                 strokeOpacity=".45"
                 className="orb-pulse"
                 style={{
@@ -505,8 +505,8 @@ export function NumberRing({
               cx={x.toFixed(2)}
               cy={y.toFixed(2)}
               r={on ? 17 : 14}
-              fill={on ? "#e8d3a2" : "#1c1844"}
-              stroke="#e8d3a2"
+              fill={on ? "#f3dcc4" : "#221a4c"}
+              stroke="#f3dcc4"
               strokeOpacity={on ? 1 : 0.45}
             />
             <text
@@ -514,7 +514,7 @@ export function NumberRing({
               y={(y + 4.5).toFixed(2)}
               textAnchor="middle"
               fontSize={on ? 14 : 12}
-              fill={on ? "#1c1844" : "#e8d3a2"}
+              fill={on ? "#221a4c" : "#f3dcc4"}
               style={{
                 fontFamily: "var(--font-sans)",
                 fontWeight: 600,

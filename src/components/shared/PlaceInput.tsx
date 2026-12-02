@@ -88,7 +88,7 @@ export default function PlaceInput({
         <ul
           id={listId}
           role="listbox"
-          className="absolute inset-x-0 top-full z-30 mt-1 overflow-hidden rounded-2xl border border-line bg-card py-1 shadow-[0_20px_50px_-25px_rgba(28,24,68,0.35)]"
+          className="absolute inset-x-0 top-full z-30 mt-1 overflow-hidden rounded-2xl border border-line bg-card py-1 shadow-[0_20px_50px_-25px_rgba(34,26,76,0.35)]"
         >
           {matches.map((c, i) => (
             <li

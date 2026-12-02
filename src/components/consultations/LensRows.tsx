@@ -7,7 +7,7 @@ import Reveal from "../home/Reveal";
 import { useBooking } from "../home/BookingProvider";
 
 const eyebrow =
-  "text-xs font-semibold uppercase tracking-[0.3em] text-gold-deep";
+  "text-xs font-semibold uppercase tracking-[0.3em] text-gold-deep eyebrow-lotus";
 
 const LENSES = [
   {
@@ -65,7 +65,7 @@ export function LensRows() {
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <Reveal className="mx-auto max-w-3xl text-center">
           <p className={eyebrow}>Three lenses</p>
-          <h2 className="mt-4 font-display text-4xl font-light leading-[1.08] sm:text-6xl">
+          <h2 className="mt-4 font-display text-4xl font-normal leading-[1.08] sm:text-6xl">
             Choose one.{" "}
             <em className="text-gold-deep">Or let us combine them.</em>
           </h2>
@@ -78,7 +78,7 @@ export function LensRows() {
               className={`grid items-center gap-10 lg:grid-cols-2 lg:gap-20 ${i % 2 ? "lg:[&>*:first-child]:order-2" : ""}`}
             >
               <Reveal className="relative">
-                <span className="pointer-events-none absolute -top-16 left-0 z-10 select-none font-display text-[9rem] font-light leading-none text-transparent [-webkit-text-stroke:1px_rgba(184,137,47,0.6)] sm:text-[12rem]">
+                <span className="pointer-events-none absolute -top-16 left-0 z-10 select-none font-display text-[9rem] font-normal leading-none text-transparent [-webkit-text-stroke:1px_rgba(196,147,94,0.6)] sm:text-[12rem]">
                   {l.n}
                 </span>
                 <div

@@ -83,7 +83,7 @@ export default function Questions() {
         </Reveal>
 
         <Reveal delay={120}>
-          <p className="text-xs font-semibold uppercase tracking-[0.28em] text-gold-deep">
+          <p className="text-xs font-semibold uppercase tracking-[0.28em] text-gold-deep eyebrow-lotus">
             Real-life questions we hear
           </p>
           <div
@@ -91,7 +91,7 @@ export default function Questions() {
             aria-live="polite"
           >
             <div key={i} className="rise">
-              <p className="max-w-xl font-display text-4xl font-light italic leading-[1.15] sm:text-5xl">
+              <p className="max-w-xl font-display text-4xl font-normal italic leading-[1.15] sm:text-5xl">
                 {QUESTIONS[i].q}
               </p>
               <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink-2">
@@ -126,7 +126,7 @@ export default function Questions() {
 
           <button
             onClick={() => openBooking()}
-            className="group mt-10 flex items-center gap-2 rounded-full bg-ink px-7 py-4 font-semibold text-paper transition ring-1 ring-inset ring-gold/45 hover:bg-astro"
+            className="group mt-10 flex items-center gap-2 rounded-full bg-ink px-7 py-4 font-semibold text-paper transition shadow-[0_18px_40px_-18px_rgba(34,26,76,0.6)] hover:bg-violet"
           >
             Talk it through with us
             <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />

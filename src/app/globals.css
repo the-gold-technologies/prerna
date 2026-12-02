@@ -1,10 +1,8 @@
 @import "tailwindcss";
 
 /* ------------------------------------------------------------------
-   PRERNA — light editorial theme
-   Theme: warm ivory + mystic indigo, with golden accents.
-   System accents stay in the same family: indigo (astrology),
-   violet (psychology), antique gold (spirituality).
+   PRERNA — dawn-light theme (see DESIGN.md)
+   Cream paper + midnight indigo, with small peach-gold touches.
 ------------------------------------------------------------------- */
 
 @theme inline {
@@ -12,41 +10,64 @@
   --font-sans:
     var(--font-jakarta), "Plus Jakarta Sans", ui-sans-serif, system-ui,
     sans-serif;
+}
 
-  --color-paper: #faf6ee;
-  --color-sand: #f3ebdc;
-  --color-card: #fffdf8;
-  --color-line: #e9dcc3;
+/* Colour tokens are not `inline`, so utilities read the CSS variables and a
+   page can be scoped back to the old palette with `.theme-legacy`. */
+@theme {
+  /* ---- PRERNA palette (see DESIGN.md) ----
+     Legacy names (paper, card, ink, gold, astro…) are kept so every page
+     picks up the new cream / midnight-indigo / peach-gold look. */
 
-  --color-ink: #1c1844;
-  --color-ink-2: #4a4670;
-  --color-ink-3: #7b7896;
-
-  --color-gold: #b8892f;
-  --color-gold-bright: #d6ac52;
-  --color-gold-deep: #8c6418;
-  --color-gold-soft: #e8d3a2;
-
-  --color-astro: #3b3488;
-  --color-astro-soft: #ebe8f7;
-  --color-psych: #64458f;
-  --color-psych-soft: #f0eaf6;
-  --color-spirit: #94702a;
-  --color-spirit-soft: #f6eedb;
-
-  --color-dawn: #f1dcb2;
-
-  /* New PRERNA palette (see DESIGN.md) — being rolled out section by section */
+  /* light surfaces */
+  --color-paper: #fdf3e9; /* = cream */
   --color-cream: #fdf3e9;
+  --color-cream-2: #fef0e3;
   --color-peach-cream: #fdedde;
+  --color-sand: #faebd8;
   --color-blush: #f2e4e2;
+  --color-blush-2: #f9eae5;
   --color-glow: #eed1c2;
+  --color-card: #fef8f2;
+  --color-line: #eadbd2;
+  --color-dawn: #eed1c2;
+
+  /* midnight */
   --color-indigo: #221a4c;
   --color-indigo-deep: #1a1840;
+  --color-indigo-2: #2c235a;
   --color-violet: #312763;
   --color-lavender: #604c73;
+
+  /* text */
+  --color-ink: #221a4c;
+  --color-ink-2: #4a4363;
+  --color-ink-3: #7a7290;
+
+  /* peach-gold accents */
   --color-peach-gold: #f4cb9f;
+  --color-peach-glow: #f6d0a4;
   --color-sparkle: #deb586;
+  --color-gold: #c4935e;
+  --color-gold-bright: #f4cb9f;
+  --color-gold-deep: #9a6a34;
+  --color-gold-soft: #f3dcc4;
+
+  /* three paths — softened into the same family */
+  --color-astro: #312763;
+  --color-astro-soft: #ede6f0;
+  --color-psych: #604c73;
+  --color-psych-soft: #f2e4e2;
+  --color-spirit: #9a6a34;
+  --color-spirit-soft: #f9eae5;
+
+  /* soft, wide, indigo-tinted shadows (never grey/black) */
+  --shadow-sm: 0 4px 14px -8px rgba(34, 26, 76, 0.22);
+  --shadow: 0 8px 22px -14px rgba(34, 26, 76, 0.28);
+  --shadow-md: 0 12px 28px -18px rgba(34, 26, 76, 0.3);
+  --shadow-lg: 0 18px 36px -22px rgba(34, 26, 76, 0.34);
+  --shadow-xl: 0 20px 40px -24px rgba(34, 26, 76, 0.38);
+  --shadow-2xl: 0 30px 60px -28px rgba(34, 26, 76, 0.42);
 }
 
 html {
@@ -57,6 +78,60 @@ html {
 body {
   background: var(--color-paper);
   color: var(--color-ink);
+}
+
+/* ---------- Legacy theme ----------
+   Pages outside Home / About / Services / Report / Contact keep the previous
+   ivory + indigo + antique-gold look until they are redesigned. */
+.theme-legacy {
+  --color-paper: #faf6ee;
+  --color-cream: #faf6ee;
+  --color-sand: #f3ebdc;
+  --color-card: #fffdf8;
+  --color-line: #e9dcc3;
+  --color-ink: #1c1844;
+  --color-ink-2: #4a4670;
+  --color-ink-3: #7b7896;
+  --color-gold: #b8892f;
+  --color-gold-bright: #d6ac52;
+  --color-gold-deep: #8c6418;
+  --color-gold-soft: #e8d3a2;
+  --color-astro: #3b3488;
+  --color-astro-soft: #ebe8f7;
+  --color-psych: #64458f;
+  --color-psych-soft: #f0eaf6;
+  --color-spirit: #94702a;
+  --color-spirit-soft: #f6eedb;
+  --color-dawn: #f1dcb2;
+  --shadow-sm: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+  --shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+  --shadow-2xl: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+.theme-legacy h1 em,
+.theme-legacy h2 em {
+  background-image: linear-gradient(
+    100deg,
+    #8c6418 0%,
+    #c49a3e 45%,
+    #d6ac52 60%,
+    #9a6f1e 100%
+  );
+}
+.theme-legacy .bg-ink h1 em,
+.theme-legacy .bg-ink h2 em,
+.theme-legacy .on-dark h1 em,
+.theme-legacy .on-dark h2 em {
+  background-image: linear-gradient(
+    100deg,
+    #e8d3a2 0%,
+    #f4e2b8 40%,
+    #d6ac52 100%
+  );
 }
 
 /* Cormorant defaults to old-style numerals ("1" looks like "I"); use lining figures */
@@ -76,10 +151,10 @@ h1 em,
 h2 em {
   background: linear-gradient(
     100deg,
-    #8c6418 0%,
-    #c49a3e 45%,
-    #d6ac52 60%,
-    #9a6f1e 100%
+    #8a5c2c 0%,
+    #b07c48 45%,
+    #c4935e 60%,
+    #8a5c2c 100%
   );
   -webkit-background-clip: text;
   background-clip: text;
@@ -87,14 +162,36 @@ h2 em {
   padding-right: 0.06em; /* keep italic overhang from clipping */
 }
 /* On dark panels, use a lighter gold */
+.bg-ink h1 em,
 .bg-ink h2 em,
+.bg-indigo h1 em,
+.bg-indigo h2 em,
+.on-dark h1 em,
 .on-dark h2 em {
   background-image: linear-gradient(
     100deg,
-    #e8d3a2 0%,
-    #f4e2b8 40%,
-    #d6ac52 100%
+    #f6d0a4 0%,
+    #fbe3c6 40%,
+    #deb586 100%
   );
+}
+
+/* Frosted cream card, as in the mockups */
+.card-soft {
+  background: rgba(254, 248, 242, 0.72);
+  border: 1px solid rgba(234, 219, 210, 0.9);
+  box-shadow: 0 20px 40px -28px rgba(34, 26, 76, 0.35);
+  backdrop-filter: blur(6px);
+}
+
+/* Dawn wash used behind page heroes */
+.bg-dawn-wash {
+  background: linear-gradient(180deg, #fdedde 0%, #fdf3e9 45%, #f2e4e2 100%);
+}
+
+/* Midnight panel gradient for dark bands */
+.bg-midnight {
+  background: linear-gradient(180deg, #2c235a 0%, #221a4c 55%, #1a1840 100%);
 }
 
 /* Gold hairline divider */
@@ -103,7 +200,7 @@ h2 em {
   background: linear-gradient(
     90deg,
     transparent,
-    rgba(184, 137, 47, 0.55),
+    rgba(196, 147, 94, 0.55),
     transparent
   );
 }
@@ -207,8 +304,8 @@ h2 em {
    (with a per-breakpoint focal point), so the chakra overlay stays pinned
    to the wheel in the photo at every screen size. Needs a size container. */
 .hero-stage {
-  --hx: 0.72;
-  --hy: 0.25;
+  --hx: 0.65;
+  --hy: 0.22;
   --hw: max(100cqw, 100cqh * 1376 / 768);
   --hh: max(100cqh, 100cqw * 768 / 1376);
   position: absolute;
@@ -281,8 +378,8 @@ h2 em {
   border-radius: 999px;
   background: linear-gradient(
     90deg,
-    rgba(184, 137, 47, 0.95),
-    rgba(184, 137, 47, 0)
+    rgba(196, 147, 94, 0.95),
+    rgba(196, 147, 94, 0)
   );
   opacity: 0;
   animation: shoot 11s ease-in infinite;
@@ -403,10 +500,10 @@ h2 em {
 @keyframes glow-pulse {
   0%,
   100% {
-    box-shadow: 0 0 0 0 rgba(214, 172, 82, 0.55);
+    box-shadow: 0 0 0 0 rgba(244, 203, 159, 0.55);
   }
   50% {
-    box-shadow: 0 0 0 8px rgba(214, 172, 82, 0);
+    box-shadow: 0 0 0 8px rgba(244, 203, 159, 0);
   }
 }
 .glow-pulse {
@@ -620,4 +717,24 @@ h2 em {
   .flicker {
     animation: none !important;
   }
+}
+
+@media print {
+  .bg-midnight,
+  .bg-dawn-wash {
+    background-image: none !important;
+  }
+}
+
+/* Lotus logo-mark before section labels (eyebrows) */
+.eyebrow-lotus::before {
+  content: "";
+  display: inline-block;
+  width: 1.9em;
+  height: 1.9em;
+  margin-right: 0.7em;
+  vertical-align: -0.62em;
+  background: currentColor;
+  -webkit-mask: url("/images/lotus-mark.svg") center / contain no-repeat;
+  mask: url("/images/lotus-mark.svg") center / contain no-repeat;
 }

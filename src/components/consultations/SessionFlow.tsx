@@ -2,9 +2,10 @@
 
 import React from "react";
 import Reveal from "../home/Reveal";
+import { Leaves } from "../shared/Ornaments";
 
 const eyebrow =
-  "text-xs font-semibold uppercase tracking-[0.3em] text-gold-deep";
+  "text-xs font-semibold uppercase tracking-[0.3em] text-gold-deep eyebrow-lotus";
 
 const FLOW = [
   {
@@ -36,11 +37,12 @@ const FLOW = [
 
 export function SessionFlow() {
   return (
-    <section className="bg-card py-24 lg:py-32">
+    <section className="bg-card py-24 lg:py-32 relative isolate overflow-hidden">
+      <Leaves variant="diagonal" />
       <div className="mx-auto max-w-5xl px-5 sm:px-8">
         <Reveal className="text-center">
           <p className={eyebrow}>Inside a session</p>
-          <h2 className="mt-4 font-display text-4xl font-light sm:text-5xl">
+          <h2 className="mt-4 font-display text-4xl font-normal sm:text-5xl">
             Forty-five minutes, <em className="text-astro">all about you.</em>
           </h2>
         </Reveal>

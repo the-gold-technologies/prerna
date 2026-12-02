@@ -135,7 +135,7 @@ function ChapterOpener({ i }: { i: number }) {
         Chapter {ROMAN[i]}
       </p>
       <div className="my-auto">
-        <p className="font-display text-[3.2rem] font-light leading-none text-gold/80 sm:text-[7rem]">
+        <p className="font-display text-[3.2rem] font-normal leading-none text-gold/80 sm:text-[7rem]">
           {ROMAN[i]}
         </p>
         <p className="mt-1 font-display text-sm italic text-gold-deep sm:mt-3 sm:text-2xl">
@@ -214,7 +214,7 @@ function EndPage({ onBook }: { onBook: () => void }) {
         <button
           type="button"
           onClick={onBook}
-          className="mx-auto mt-3 flex items-center gap-1.5 rounded-full bg-ink px-3 py-1.5 text-[9px] font-semibold text-paper ring-1 ring-inset ring-gold/45 transition hover:bg-astro sm:mt-7 sm:gap-2 sm:px-6 sm:py-3 sm:text-sm"
+          className="mx-auto mt-3 flex items-center gap-1.5 rounded-full bg-ink px-3 py-1.5 text-[9px] font-semibold text-paper shadow-[0_18px_40px_-18px_rgba(34,26,76,0.6)] transition hover:bg-violet sm:mt-7 sm:gap-2 sm:px-6 sm:py-3 sm:text-sm"
         >
           Get my report
           <ArrowRight className="h-3 w-3 sm:h-4 sm:w-4" />
@@ -359,7 +359,7 @@ export function LifeMapBook({ onBook }: { onBook: () => void }) {
       >
         <div className="relative transition-transform duration-500 ease-out [transform-style:preserve-3d] [transform:rotateX(var(--rx))_rotateY(var(--ry))]">
           {/* hardcover */}
-          <div className="absolute -inset-2.5 rounded-[20px] bg-ink shadow-[0_60px_90px_-40px_rgba(28,24,68,0.65)] sm:-inset-3.5 sm:rounded-[24px]">
+          <div className="absolute -inset-2.5 rounded-[20px] bg-ink shadow-[0_60px_90px_-40px_rgba(34,26,76,0.65)] sm:-inset-3.5 sm:rounded-[24px]">
             <div className="absolute inset-1 rounded-[17px] border border-gold/35 sm:rounded-[20px]" />
           </div>
           {/* page block edges */}
@@ -431,7 +431,7 @@ export function LifeMapBook({ onBook }: { onBook: () => void }) {
           {/* ribbon bookmark */}
           <span
             aria-hidden
-            className="absolute -bottom-9 right-[14%] h-12 w-2.5 bg-gradient-to-b from-gold-deep via-gold to-gold-bright shadow-[2px_4px_6px_rgba(28,24,68,0.25)] [clip-path:polygon(0_0,100%_0,100%_100%,50%_calc(100%-6px),0_100%)] sm:-bottom-12 sm:h-16 sm:w-3.5"
+            className="absolute -bottom-9 right-[14%] h-12 w-2.5 bg-gradient-to-b from-gold-deep via-gold to-gold-bright shadow-[2px_4px_6px_rgba(34,26,76,0.25)] [clip-path:polygon(0_0,100%_0,100%_100%,50%_calc(100%-6px),0_100%)] sm:-bottom-12 sm:h-16 sm:w-3.5"
           />
         </div>
       </div>

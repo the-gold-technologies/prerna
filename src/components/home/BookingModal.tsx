@@ -67,7 +67,7 @@ export default function BookingModal({
         particleCount: 70,
         spread: 70,
         origin: { y: 0.55 },
-        colors: ["#b8892f", "#e8d3a2", "#3b3488", "#d6ac52"],
+        colors: ["#c4935e", "#f3dcc4", "#312763", "#f4cb9f"],
       });
     } catch {}
   };
@@ -171,7 +171,7 @@ export default function BookingModal({
 
             <button
               onClick={() => setStep(2)}
-              className="mt-8 flex w-full items-center justify-center gap-2 rounded-full bg-ink px-6 py-4 font-semibold text-paper transition ring-1 ring-inset ring-gold/45 hover:bg-astro"
+              className="mt-8 flex w-full items-center justify-center gap-2 rounded-full bg-ink px-6 py-4 font-semibold text-paper transition shadow-[0_18px_40px_-18px_rgba(34,26,76,0.6)] hover:bg-violet"
             >
               Continue <ArrowRight className="h-4 w-4" />
             </button>

@@ -4,7 +4,7 @@ import React from "react";
 import Reveal from "../home/Reveal";
 
 const eyebrow =
-  "text-xs font-semibold uppercase tracking-[0.28em] text-gold-deep";
+  "text-xs font-semibold uppercase tracking-[0.28em] text-gold-deep eyebrow-lotus";
 
 const LENSES = [
   {
@@ -44,7 +44,7 @@ export function AboutLenses() {
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <Reveal className="max-w-2xl">
           <p className={eyebrow}>What PRERNA offers</p>
-          <h2 className="mt-4 font-display text-4xl font-light leading-[1.08] sm:text-5xl">
+          <h2 className="mt-4 font-display text-4xl font-normal leading-[1.08] sm:text-5xl">
             Three systems, <em className="text-spirit">one picture of you.</em>
           </h2>
           <p className="mt-5 text-lg leading-relaxed text-ink-2">
@@ -73,7 +73,7 @@ export function AboutLenses() {
         </div>
 
         <Reveal delay={150}>
-          <div className="mt-5 rounded-[24px] bg-ink px-8 py-8 text-paper sm:px-10">
+          <div className="mt-5 rounded-[24px] bg-ink bg-midnight px-8 py-8 text-paper sm:px-10">
             <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-gold-bright">
               What PRERNA helps you understand
             </p>

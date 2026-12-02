@@ -9,7 +9,7 @@ import { Sparkle } from "../home/VedicChakra";
 import { Lotus } from "../home/art";
 
 const eyebrow =
-  "text-xs font-semibold uppercase tracking-[0.3em] text-gold-deep";
+  "text-xs font-semibold uppercase tracking-[0.3em] text-gold-deep eyebrow-lotus";
 
 export const STAGES = [
   {
@@ -124,16 +124,16 @@ export function JourneyPath() {
         </span>
         <Lotus className="float absolute bottom-20 left-[4%] hidden h-24 w-24 text-gold/40 md:block" />
         <Lotus className="float absolute bottom-24 right-[6%] hidden h-16 w-16 text-gold/30 [animation-delay:2.5s] lg:block" />
-        <Sparkle className="twinkle absolute left-[38%] top-[30%] h-4 w-4 text-gold" />
+        <Sparkle className="twinkle absolute left-[38%] top-[30%] h-4 w-4 text-sparkle" />
         <Sparkle className="twinkle absolute right-[12%] top-[48%] h-3 w-3 text-gold-deep [animation-delay:1.3s]" />
-        <Sparkle className="twinkle absolute left-[18%] top-[55%] h-3 w-3 text-gold [animation-delay:2.1s]" />
+        <Sparkle className="twinkle absolute left-[18%] top-[55%] h-3 w-3 text-sparkle [animation-delay:2.1s]" />
       </div>
 
       <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
         <Reveal className="flex flex-col items-center text-center">
           <div className="mx-auto max-w-2xl">
             <p className={eyebrow}>The self-discovery journey</p>
-            <h2 className="mt-4 font-display text-4xl font-light leading-[1.08] sm:text-5xl">
+            <h2 className="mt-4 font-display text-4xl font-normal leading-[1.08] sm:text-5xl">
               Six stages, <em className="text-psych">one path upward.</em>
             </h2>
           </div>
@@ -152,8 +152,8 @@ export function JourneyPath() {
           >
             <defs>
               <radialGradient id="jp-sun" cx="50%" cy="50%" r="50%">
-                <stop offset="0%" stopColor="#f1dcb2" stopOpacity="0.95" />
-                <stop offset="100%" stopColor="#f1dcb2" stopOpacity="0" />
+                <stop offset="0%" stopColor="#eed1c2" stopOpacity="0.95" />
+                <stop offset="100%" stopColor="#eed1c2" stopOpacity="0" />
               </radialGradient>
             </defs>
             <circle cx={PTS[5][0]} cy={PTS[5][1]} r="170" fill="url(#jp-sun)" />
@@ -172,7 +172,7 @@ export function JourneyPath() {
             <path
               d={FULL}
               fill="none"
-              stroke="#e9dcc3"
+              stroke="#eadbd2"
               strokeWidth="10"
               strokeLinecap="round"
             />
@@ -180,7 +180,7 @@ export function JourneyPath() {
               d={FULL}
               pathLength={1}
               fill="none"
-              stroke="#b8892f"
+              stroke="#c4935e"
               strokeOpacity="0.5"
               strokeWidth="2"
               strokeDasharray="0.006 0.012"
@@ -202,8 +202,8 @@ export function JourneyPath() {
             />
             <defs>
               <linearGradient id="jp-gold" x1="0" y1="1" x2="1" y2="0">
-                <stop offset="0%" stopColor="#b8892f" />
-                <stop offset="100%" stopColor="#d6ac52" />
+                <stop offset="0%" stopColor="#c4935e" />
+                <stop offset="100%" stopColor="#f4cb9f" />
               </linearGradient>
             </defs>
           </svg>
@@ -224,7 +224,7 @@ export function JourneyPath() {
                   <span className="absolute left-0 top-0 h-28 w-28 -translate-x-1/2 -translate-y-1/2 animate-ping rounded-full border border-gold/50" />
                 )}
                 <span
-                  className={`absolute left-0 top-0 block -translate-x-1/2 -translate-y-1/2 rounded-full bg-paper p-1 ring-1 transition-all duration-500 ${on ? "h-28 w-28 ring-gold shadow-[0_0_0_8px_rgba(214,172,82,0.18)]" : n < a ? "h-20 w-20 ring-gold/70" : "h-20 w-20 ring-line grayscale-[0.6] group-hover:ring-gold/60 group-hover:grayscale-0"}`}
+                  className={`absolute left-0 top-0 block -translate-x-1/2 -translate-y-1/2 rounded-full bg-paper p-1 ring-1 transition-all duration-500 ${on ? "h-28 w-28 ring-gold shadow-[0_0_0_8px_rgba(244,203,159,0.18)]" : n < a ? "h-20 w-20 ring-gold/70" : "h-20 w-20 ring-line grayscale-[0.6] group-hover:ring-gold/60 group-hover:grayscale-0"}`}
                 >
                   <span className="relative block h-full w-full overflow-hidden rounded-full">
                     <Image
@@ -253,7 +253,7 @@ export function JourneyPath() {
 
           {/* detail card in the open sky of the top-left */}
           <div key={a} className="rise absolute left-0 top-0 w-[38%]">
-            <p className="font-display text-7xl font-light text-gold/60">
+            <p className="font-display text-7xl font-normal text-gold/60">
               {String(a + 1).padStart(2, "0")}
             </p>
             <h3 className="mt-1 font-display text-4xl text-ink">{s.t}</h3>
@@ -287,7 +287,7 @@ export function JourneyPath() {
         <div className="mt-2 flex justify-center md:-mt-4">
           <button
             onClick={() => openBooking()}
-            className="group flex items-center gap-2 rounded-full bg-ink px-7 py-4 font-semibold text-paper ring-1 ring-inset ring-gold/45 transition hover:bg-astro"
+            className="group flex items-center gap-2 rounded-full bg-ink px-7 py-4 font-semibold text-paper shadow-[0_18px_40px_-18px_rgba(34,26,76,0.6)] transition hover:bg-violet"
           >
             Begin the journey
             <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />

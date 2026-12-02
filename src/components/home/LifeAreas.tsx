@@ -19,6 +19,7 @@ import { LIFE_AREAS } from "@/data/prernaData";
 import { ZodiacWheel, MindRipples } from "./art";
 import Reveal from "./Reveal";
 import { useBooking } from "./BookingProvider";
+import { Leaves } from "../shared/Ornaments";
 
 const ICONS: Record<string, LucideIcon> = {
   career: Briefcase,
@@ -64,10 +65,11 @@ export default function LifeAreas() {
   return (
     <section
       id="services"
-      className="mx-auto max-w-7xl px-5 py-24 sm:px-8 lg:py-32"
+      className="mx-auto max-w-7xl px-5 py-24 sm:px-8 lg:py-32 relative isolate overflow-hidden"
     >
+      <Leaves variant="bottom" />
       <Reveal className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
-        <h2 className="max-w-xl font-display text-5xl font-light leading-[1.05] sm:text-6xl">
+        <h2 className="max-w-xl font-display text-5xl font-normal leading-[1.05] sm:text-6xl">
           What&apos;s on your <em className="text-psych">mind?</em>
         </h2>
         <p className="max-w-xs text-ink-2">

@@ -81,7 +81,7 @@ export default function CookieConsent() {
         <button
           type="button"
           onClick={() => handleChoice("accepted")}
-          className="cursor-pointer rounded-full bg-ink px-5 py-1.5 text-xs font-semibold text-paper ring-1 ring-inset ring-gold/45 transition hover:bg-astro"
+          className="cursor-pointer rounded-full bg-ink px-5 py-1.5 text-xs font-semibold text-paper shadow-[0_18px_40px_-18px_rgba(34,26,76,0.6)] transition hover:bg-violet"
         >
           Accept
         </button>

@@ -2,9 +2,10 @@
 
 import React from "react";
 import Reveal from "../home/Reveal";
+import { Leaves } from "../shared/Ornaments";
 
 const eyebrow =
-  "text-xs font-semibold uppercase tracking-[0.3em] text-gold-deep";
+  "text-xs font-semibold uppercase tracking-[0.3em] text-gold-deep eyebrow-lotus";
 
 export const DELIVERY = [
   {
@@ -31,12 +32,13 @@ export const DELIVERY = [
 
 export function ReportDelivery() {
   return (
-    <section className="relative overflow-hidden bg-sand/60 py-24 lg:py-32">
+    <section className="relative overflow-hidden bg-sand/60 py-24 lg:py-32 isolate">
+      <Leaves variant="diagonal" />
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <Reveal className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>
             <p className={eyebrow}>From order to insight</p>
-            <h2 className="mt-4 font-display text-4xl font-light sm:text-5xl">
+            <h2 className="mt-4 font-display text-4xl font-normal sm:text-5xl">
               Five days to <em className="text-gold-deep">a clearer view.</em>
             </h2>
           </div>

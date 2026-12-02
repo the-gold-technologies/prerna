@@ -24,10 +24,10 @@ const RASHIS: [string, string][] = [
 
 // A few of the navagraha, each on its own orbit and speed
 const GRAHAS = [
-  { r: 214, size: 7, dur: "48s", start: 20, fill: "#d6ac52" }, // Surya
-  { r: 214, size: 4.5, dur: "48s", start: 200, fill: "#3b3488" }, // Chandra
-  { r: 300, size: 5, dur: "90s", start: 120, fill: "#64458f" }, // Shukra
-  { r: 300, size: 4, dur: "90s", start: 300, fill: "#b8892f" }, // Guru
+  { r: 214, size: 7, dur: "48s", start: 20, fill: "#f4cb9f" }, // Surya
+  { r: 214, size: 4.5, dur: "48s", start: 200, fill: "#312763" }, // Chandra
+  { r: 300, size: 5, dur: "90s", start: 120, fill: "#604c73" }, // Shukra
+  { r: 300, size: 4, dur: "90s", start: 300, fill: "#c4935e" }, // Guru
 ];
 
 const pt = (r: number, deg: number) => {

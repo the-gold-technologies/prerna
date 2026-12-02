@@ -6,7 +6,6 @@ import Paths from "@/components/home/Paths";
 import HowItWorks from "@/components/home/HowItWorks";
 import FreeInsight from "@/components/home/FreeInsight";
 import LifeAreas from "@/components/home/LifeAreas";
-import Questions from "@/components/home/Questions";
 import Journey from "@/components/home/Journey";
 import Report from "@/components/home/Report";
 import Faq from "@/components/home/Faq";
@@ -24,7 +23,6 @@ export default function HomePage() {
         <div className="h-24 lg:h-32" />
         <FreeInsight />
         <LifeAreas />
-        <Questions />
         <Journey />
         <Report />
         <Faq />

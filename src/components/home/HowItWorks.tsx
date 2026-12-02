@@ -2,6 +2,7 @@ import React from "react";
 import Image from "next/image";
 import { Sparkles, CalendarHeart, ScrollText } from "lucide-react";
 import Reveal from "./Reveal";
+import { Leaves } from "../shared/Ornaments";
 
 const STEPS = [
   {
@@ -23,13 +24,14 @@ const STEPS = [
 
 export default function HowItWorks() {
   return (
-    <section className="bg-card">
+    <section className="bg-card relative isolate overflow-hidden">
+      <Leaves variant="top" />
       <div className="mx-auto grid max-w-7xl items-center gap-14 px-5 py-24 sm:px-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20 lg:py-28">
         <Reveal>
-          <p className="text-xs font-semibold uppercase tracking-[0.28em] text-gold-deep">
+          <p className="text-xs font-semibold uppercase tracking-[0.28em] text-gold-deep eyebrow-lotus">
             How it works
           </p>
-          <h2 className="mt-4 font-display text-5xl font-light leading-[1.05] sm:text-6xl">
+          <h2 className="mt-4 font-display text-5xl font-normal leading-[1.05] sm:text-6xl">
             From a question to <em className="text-psych">clarity</em>, in three
             steps.
           </h2>

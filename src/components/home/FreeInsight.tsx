@@ -37,7 +37,7 @@ export default function FreeInsight() {
         particleCount: 60,
         spread: 60,
         origin: { y: 0.6 },
-        colors: ["#e8d3a2", "#b8892f", "#fffcf6"],
+        colors: ["#f3dcc4", "#c4935e", "#fffcf6"],
       });
     } catch {}
   };
@@ -50,7 +50,7 @@ export default function FreeInsight() {
           className="pointer-events-none absolute inset-0 opacity-60"
           style={{
             backgroundImage:
-              "radial-gradient(1px 1px at 20% 30%, #fff6e0 50%, transparent 51%), radial-gradient(1px 1px at 70% 15%, #fff6e0 50%, transparent 51%), radial-gradient(1.5px 1.5px at 85% 60%, #e8d3a2 50%, transparent 51%), radial-gradient(1px 1px at 40% 80%, #fff6e0 50%, transparent 51%), radial-gradient(1px 1px at 10% 70%, #e8d3a2 50%, transparent 51%)",
+              "radial-gradient(1px 1px at 20% 30%, #fff6e0 50%, transparent 51%), radial-gradient(1px 1px at 70% 15%, #fff6e0 50%, transparent 51%), radial-gradient(1.5px 1.5px at 85% 60%, #f3dcc4 50%, transparent 51%), radial-gradient(1px 1px at 40% 80%, #fff6e0 50%, transparent 51%), radial-gradient(1px 1px at 10% 70%, #f3dcc4 50%, transparent 51%)",
             backgroundSize: "340px 340px",
           }}
         />
@@ -93,7 +93,7 @@ export default function FreeInsight() {
                 <p className="text-xs font-semibold uppercase tracking-[0.28em] text-gold-soft">
                   Free · 1 minute
                 </p>
-                <h2 className="mt-4 font-display text-5xl font-light leading-[1.05] sm:text-6xl">
+                <h2 className="mt-4 font-display text-5xl font-normal leading-[1.05] sm:text-6xl">
                   What do your <em>numbers</em> say?
                 </h2>
                 <form
@@ -162,7 +162,7 @@ export default function FreeInsight() {
                 <p className="text-xs font-semibold uppercase tracking-[0.28em] text-gold-soft">
                   {form.name.split(" ")[0]}, you are
                 </p>
-                <h2 className="mt-4 font-display text-5xl font-light leading-[1.05] sm:text-6xl">
+                <h2 className="mt-4 font-display text-5xl font-normal leading-[1.05] sm:text-6xl">
                   {result.archetype.title.replace(/\s*\(.*\)$/, "")}
                 </h2>
                 <p className="mt-5 max-w-md text-lg leading-relaxed text-paper/75">

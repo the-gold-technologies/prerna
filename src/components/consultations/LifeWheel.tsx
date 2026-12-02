@@ -5,6 +5,7 @@ import { ArrowRight } from "lucide-react";
 import Reveal from "../home/Reveal";
 import { useBooking } from "../home/BookingProvider";
 import { LIFE_AREAS } from "@/data/prernaData";
+import { Leaves } from "../shared/Ornaments";
 
 const C = 200;
 const R_OUT = 190;
@@ -34,15 +35,16 @@ export function LifeWheel() {
   return (
     <section
       id="areas"
-      className="relative scroll-mt-16 overflow-hidden bg-ink py-24 text-paper lg:py-32"
+      className="relative scroll-mt-16 overflow-hidden bg-ink py-24 text-paper lg:py-32 isolate"
     >
+      <Leaves variant="top" />
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_25%_50%,rgba(59,52,136,0.6),transparent_60%)]" />
       <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
         <Reveal className="max-w-2xl">
           <p className="text-xs font-semibold uppercase tracking-[0.3em] text-gold-bright">
             Ten areas of life
           </p>
-          <h2 className="mt-4 font-display text-4xl font-light leading-[1.08] sm:text-5xl">
+          <h2 className="mt-4 font-display text-4xl font-normal leading-[1.08] sm:text-5xl">
             Where is your question{" "}
             <em className="text-gold-bright">coming from?</em>
           </h2>
@@ -66,7 +68,7 @@ export function LifeWheel() {
                 cy={C}
                 r={R_OUT + 6}
                 fill="none"
-                stroke="#d6ac52"
+                stroke="#f4cb9f"
                 strokeOpacity="0.35"
               />
               <circle
@@ -74,7 +76,7 @@ export function LifeWheel() {
                 cy={C}
                 r={R_OUT + 12}
                 fill="none"
-                stroke="#d6ac52"
+                stroke="#f4cb9f"
                 strokeOpacity="0.15"
                 strokeDasharray="1 5"
               />
@@ -97,9 +99,9 @@ export function LifeWheel() {
                   >
                     <path
                       d={slice(i)}
-                      fill={on ? "#d6ac52" : "#ffffff"}
+                      fill={on ? "#f4cb9f" : "#ffffff"}
                       fillOpacity={on ? 1 : 0.04}
-                      stroke="#d6ac52"
+                      stroke="#f4cb9f"
                       strokeOpacity={on ? 1 : 0.4}
                       className="transition-all duration-300 hover:fill-opacity-[0.12]"
                     />
@@ -111,7 +113,7 @@ export function LifeWheel() {
                       transform={`rotate(${flip ? rot + 180 : rot} ${lx} ${ly})`}
                       className="pointer-events-none select-none font-display"
                       fontSize={area.title.length > 12 ? 10.5 : 13}
-                      fill={on ? "#1c1844" : "#fffdf8"}
+                      fill={on ? "#221a4c" : "#fef8f2"}
                       fillOpacity={on ? 1 : 0.85}
                     >
                       {area.title.replace("Life Success & Growth", "Success")}
@@ -123,8 +125,8 @@ export function LifeWheel() {
                 cx={C}
                 cy={C}
                 r={R_IN - 8}
-                fill="#1c1844"
-                stroke="#d6ac52"
+                fill="#221a4c"
+                stroke="#f4cb9f"
                 strokeOpacity="0.5"
               />
               <text
@@ -133,7 +135,7 @@ export function LifeWheel() {
                 textAnchor="middle"
                 className="font-display"
                 fontSize="44"
-                fill="#f1dcb2"
+                fill="#eed1c2"
               >
                 {a.number}
               </text>
@@ -143,7 +145,7 @@ export function LifeWheel() {
                 textAnchor="middle"
                 fontSize="9"
                 letterSpacing="3"
-                fill="#fffdf8"
+                fill="#fef8f2"
                 fillOpacity="0.55"
               >
                 OF TEN

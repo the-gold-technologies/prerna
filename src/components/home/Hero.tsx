@@ -36,7 +36,7 @@ export default function Hero() {
   return (
     <section
       id="top"
-      className="relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-cream lg:min-h-[760px] lg:h-screen lg:max-h-[980px]"
+      className="relative isolate flex min-h-[700px] flex-col overflow-hidden bg-cream sm:min-h-[760px] lg:h-screen lg:max-h-[980px]"
     >
       {/* Background photo: woman in profile with zodiac halo & lotus on mist.
           The stage mirrors object-cover so the rotating chakra stays locked
@@ -60,7 +60,7 @@ export default function Hero() {
       </div>
 
       {/* Subtle cream veil on narrow screens only for text legibility */}
-      <div className="absolute inset-0 -z-10 bg-gradient-to-r from-cream/80 via-cream/30 to-transparent lg:from-cream/25 lg:via-transparent" />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-r from-cream/90 via-cream/55 via-45% to-transparent lg:from-cream/25 lg:via-transparent" />
       {/* Soft top fade under the navigation */}
       <div className="absolute inset-x-0 top-0 -z-10 h-28 bg-gradient-to-b from-cream/70 to-transparent" />
       {/* Gentle bottom fade into the next section */}
@@ -69,13 +69,19 @@ export default function Hero() {
       {/* Gold sparkles */}
       <Sparkle className="left-[46%] bottom-[22%] h-4 w-4" delay={0.4} />
       <Sparkle className="right-[10%] bottom-[30%] h-3 w-3" delay={1.6} />
-      <Sparkle className="left-[38%] top-[18%] hidden h-3 w-3 lg:block" delay={2.4} />
-      <Sparkle className="right-[34%] top-[14%] hidden h-2.5 w-2.5 sm:block" delay={1} />
+      <Sparkle
+        className="left-[38%] top-[18%] hidden h-3 w-3 lg:block"
+        delay={2.4}
+      />
+      <Sparkle
+        className="right-[34%] top-[14%] hidden h-2.5 w-2.5 sm:block"
+        delay={1}
+      />
 
       {/* Content */}
-      <div className="relative mx-auto flex w-full max-w-7xl flex-1 items-start px-6 pb-56 pt-28 sm:px-8 sm:pt-32 lg:items-center lg:pb-40 lg:pt-24">
+      <div className="relative mx-auto flex w-full max-w-7xl flex-1 items-start px-6 pb-32 pt-28 sm:px-8 sm:pb-32 sm:pt-32 lg:items-center lg:pb-24 lg:pt-32">
         <div className="max-w-xl">
-          <h1 className="rise font-display text-[3.4rem] font-normal leading-[1.02] tracking-[-0.01em] text-indigo sm:text-7xl lg:text-[5.6rem]">
+          <h1 className="rise font-display text-[2.65rem] font-normal leading-[1.02] tracking-[-0.01em] text-indigo sm:text-7xl lg:text-[5.6rem]">
             Discover.
             <br />
             Understand.
@@ -84,7 +90,7 @@ export default function Hero() {
           </h1>
 
           <p
-            className="rise mt-6 max-w-[21rem] text-[17px] leading-relaxed text-indigo/80 sm:max-w-md lg:mt-8 lg:text-lg"
+            className="rise mt-5 max-w-[16.5rem] text-[15px] leading-relaxed text-indigo/85 sm:mt-6 sm:max-w-md sm:text-[17px] lg:mt-8 lg:text-lg"
             style={{ animationDelay: "120ms" }}
           >
             A holistic journey of self-discovery through the wisdom of
@@ -92,19 +98,19 @@ export default function Hero() {
           </p>
 
           <div
-            className="rise mt-9 flex flex-col items-start gap-4 sm:flex-row sm:items-center lg:mt-11"
+            className="rise mt-7 flex flex-col items-start gap-3 sm:mt-9 sm:flex-row sm:items-center sm:gap-4 lg:mt-11"
             style={{ animationDelay: "220ms" }}
           >
             <Link
               href="/report"
-              className="group inline-flex min-w-[17rem] items-center justify-center gap-2.5 rounded-full bg-indigo px-8 py-4 font-semibold text-cream shadow-[0_18px_40px_-18px_rgba(34,26,76,0.75)] transition hover:bg-violet sm:min-w-0"
+              className="group inline-flex min-w-[14.5rem] items-center justify-center gap-2.5 rounded-full bg-indigo px-7 py-3.5 text-sm font-semibold text-cream shadow-[0_18px_40px_-18px_rgba(34,26,76,0.75)] transition hover:bg-violet sm:min-w-0 sm:px-8 sm:py-4 sm:text-base"
             >
               Begin Your Journey
               <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
             </Link>
             <Link
               href="/consultations"
-              className="inline-flex min-w-[16rem] items-center justify-center rounded-full border border-indigo/80 bg-cream/30 px-8 py-[15px] font-medium text-indigo backdrop-blur-sm transition hover:bg-cream/80 sm:min-w-0"
+              className="inline-flex min-w-[14.5rem] items-center justify-center rounded-full border border-indigo/80 bg-cream/40 px-7 py-[13px] text-sm font-medium text-indigo backdrop-blur-sm transition hover:bg-cream/80 sm:min-w-0 sm:px-8 sm:py-[15px] sm:text-base"
             >
               Explore Our Services
             </Link>

@@ -20,7 +20,7 @@ export function AboutNumbers() {
             delay={i * 80}
             className={`px-2 text-center ${i % 2 === 1 ? "border-l border-line" : ""} lg:border-l lg:first:border-l-0`}
           >
-            <p className="font-display text-6xl font-light text-gold-deep sm:text-7xl">
+            <p className="font-display text-6xl font-normal text-gold-deep sm:text-7xl">
               {n.v}
             </p>
             <p className="mt-2 text-sm font-semibold uppercase tracking-[0.18em] text-ink">

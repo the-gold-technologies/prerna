@@ -31,7 +31,7 @@ export default function LegalPage({ slug }: { slug: LegalDoc["slug"] }) {
   return (
     <BookingProvider>
       <Nav overDark />
-      <main>
+      <main className="theme-legacy">
         {/* ============ Full-bleed hero ============ */}
         <header className="relative flex h-[78svh] min-h-[520px] items-end overflow-hidden bg-ink text-paper">
           <Image

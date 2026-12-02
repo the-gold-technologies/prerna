@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { Plus } from "lucide-react";
 import Reveal from "./Reveal";
+import { Leaves } from "../shared/Ornaments";
 
 const FAQS = [
   {
@@ -44,15 +45,16 @@ export default function Faq({
   };
 
   return (
-    <section id="faq" className="mx-auto max-w-7xl px-5 py-24 sm:px-8 lg:py-32">
+    <section id="faq" className="mx-auto max-w-7xl px-5 py-24 sm:px-8 lg:py-32 relative isolate overflow-clip">
+      <Leaves variant="bottom" />
       <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20 items-start">
         {/* Sticky Left Column */}
         <div className="lg:sticky lg:top-28 lg:self-start">
           <Reveal>
-            <p className="text-xs font-semibold uppercase tracking-[0.28em] text-gold-deep">
+            <p className="text-xs font-semibold uppercase tracking-[0.28em] text-gold-deep eyebrow-lotus">
               FAQ
             </p>
-            <h2 className="mt-4 font-display text-5xl font-light leading-[1.05] sm:text-6xl">
+            <h2 className="mt-4 font-display text-5xl font-normal leading-[1.05] sm:text-6xl">
               Questions, <em className="text-astro">answered.</em>
             </h2>
             <p className="mt-5 max-w-sm leading-relaxed text-ink-2">

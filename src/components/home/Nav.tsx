@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import { LogoMark } from "./art";
 import { useBooking } from "./BookingProvider";
+import { LotusSparkles } from "../shared/Ornaments";
 
 const LINKS = [
   { label: "Home", href: "/" },
@@ -38,19 +39,19 @@ export default function Nav({ overDark = false }: { overDark?: boolean }) {
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 print:hidden ${
         scrolled || open
-          ? "border-b border-line/70 bg-paper/85 backdrop-blur-md"
+          ? "border-b border-line/70 bg-cream/85 backdrop-blur-md"
           : "border-b border-transparent"
       }`}
     >
       <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between px-5 sm:px-8">
         <Link
           href="/"
-          className="flex items-center gap-2.5 text-gold"
+          className={`flex items-center gap-2.5 ${light ? "text-peach-gold" : "text-indigo"}`}
           aria-label="PRERNA home"
         >
           <LogoMark className="h-9 w-9" />
           <span
-            className={`font-display text-2xl font-semibold tracking-[0.18em] transition ${light ? "text-paper" : "text-ink"}`}
+            className={`font-display text-2xl font-normal tracking-[0.14em] transition ${light ? "text-paper" : "text-ink"}`}
           >
             PRERNA
           </span>
@@ -75,7 +76,7 @@ export default function Nav({ overDark = false }: { overDark?: boolean }) {
         <div className="flex items-center gap-2">
           <button
             onClick={() => openBooking()}
-            className={`hidden rounded-full px-5 py-2.5 text-sm font-semibold ring-1 ring-inset ring-gold/45 transition sm:block ${light ? "bg-paper text-ink hover:bg-dawn" : "bg-ink text-paper hover:bg-astro"}`}
+            className={`hidden rounded-full px-5 py-2.5 text-sm font-semibold transition sm:block ${light ? "bg-peach-gold text-indigo hover:bg-peach-glow" : "bg-indigo text-cream shadow-[0_12px_28px_-14px_rgba(34,26,76,0.6)] hover:bg-violet"}`}
           >
             Book a session
           </button>
@@ -98,7 +99,7 @@ export default function Nav({ overDark = false }: { overDark?: boolean }) {
               href={l.href}
               onClick={() => setOpen(false)}
               aria-current={isActive(l.href) ? "page" : undefined}
-              className={`block border-b border-line/60 py-4 font-display text-2xl ${isActive(l.href) ? "text-gold-deep" : ""}`}
+              className={`block py-3.5 text-lg ${isActive(l.href) ? "font-semibold text-indigo" : "text-ink-2"}`}
             >
               {l.label}
             </Link>
@@ -108,10 +109,11 @@ export default function Nav({ overDark = false }: { overDark?: boolean }) {
               setOpen(false);
               openBooking();
             }}
-            className="mt-6 w-full rounded-full bg-ink py-3.5 font-semibold text-paper"
+            className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-indigo py-3.5 font-semibold text-cream shadow-[0_18px_40px_-18px_rgba(34,26,76,0.6)] transition hover:bg-violet"
           >
             Book a session
           </button>
+          <LotusSparkles className="mt-8" />
         </div>
       )}
     </header>

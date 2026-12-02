@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import Reveal from "../home/Reveal";
 import { useBooking } from "../home/BookingProvider";
+import { Leaves } from "../shared/Ornaments";
 
 export function WaysToBegin() {
   const { openBooking } = useBooking();
@@ -32,10 +33,11 @@ export function WaysToBegin() {
   ];
 
   return (
-    <section className="py-24 lg:py-28">
+    <section className="py-24 lg:py-28 relative isolate overflow-hidden">
+      <Leaves variant="bottom" />
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <Reveal>
-          <h2 className="text-center font-display text-4xl font-light sm:text-5xl">
+          <h2 className="text-center font-display text-4xl font-normal sm:text-5xl">
             Begin where <em className="text-gold-deep">you are.</em>
           </h2>
           <div className="mt-14 grid border-y border-gold/40 md:grid-cols-3">

@@ -8,6 +8,7 @@ import Reveal from "./Reveal";
 import { useBooking } from "./BookingProvider";
 import { BIRTH_CITIES } from "@/lib/chart";
 import PlaceInput from "../shared/PlaceInput";
+import { Leaves } from "../shared/Ornaments";
 
 const field =
   "w-full border-b border-line bg-transparent py-2 text-ink outline-none transition placeholder:text-ink-3 focus:border-gold";
@@ -67,7 +68,8 @@ export default function Report() {
   };
 
   return (
-    <section id="report" className="overflow-hidden bg-card py-24 lg:py-32">
+    <section id="report" className="overflow-hidden bg-card py-24 lg:py-32 relative isolate">
+      <Leaves variant="diagonal" />
       <div className="mx-auto grid max-w-7xl items-center gap-16 px-5 sm:px-8 lg:grid-cols-12 lg:gap-20">
         {/* Report card (left on desktop, below the copy on mobile) */}
         <Reveal className="order-2 lg:order-1 lg:col-span-5">
@@ -234,10 +236,10 @@ export default function Report() {
 
         {/* Copy + birth details (right on desktop) */}
         <Reveal delay={120} className="order-1 lg:order-2 lg:col-span-7">
-          <p className="text-xs font-semibold uppercase tracking-[0.28em] text-gold-deep">
+          <p className="text-xs font-semibold uppercase tracking-[0.28em] text-gold-deep eyebrow-lotus">
             Your birth chart <span className="text-gold">·</span> Janma Kundali
           </p>
-          <h2 className="mt-5 max-w-2xl font-display text-4xl font-light leading-[1.08] sm:text-5xl lg:text-[3.5rem]">
+          <h2 className="mt-5 max-w-2xl font-display text-4xl font-normal leading-[1.08] sm:text-5xl lg:text-[3.5rem]">
             Did you know your birth chart holds a map of{" "}
             <em className="text-astro">your whole life?</em>
           </h2>
@@ -248,7 +250,7 @@ export default function Report() {
 
           <form
             onSubmit={go}
-            className="mt-8 max-w-2xl rounded-[24px] border border-gold/30 bg-paper p-6 shadow-[0_30px_60px_-45px_rgba(28,24,68,0.45)] sm:p-7"
+            className="mt-8 max-w-2xl rounded-[24px] border border-gold/30 bg-paper p-6 shadow-[0_30px_60px_-45px_rgba(34,26,76,0.45)] sm:p-7"
           >
             <div className="grid gap-x-6 gap-y-5 sm:grid-cols-2">
               <label className="sm:col-span-2">
@@ -296,7 +298,7 @@ export default function Report() {
             <div className="mt-6 flex flex-wrap items-center gap-3">
               <button
                 type="submit"
-                className="group flex items-center gap-2 rounded-full bg-ink px-7 py-4 font-semibold text-paper ring-1 ring-inset ring-gold/45 transition hover:bg-astro"
+                className="group flex items-center gap-2 rounded-full bg-ink px-7 py-4 font-semibold text-paper shadow-[0_18px_40px_-18px_rgba(34,26,76,0.6)] transition hover:bg-violet"
               >
                 See my chart
                 <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
@@ -307,7 +309,7 @@ export default function Report() {
                   setForm({ name: "", date: "", time: "", place: "" });
                   setError("");
                 }}
-                className="flex items-center gap-2 rounded-full border border-ink/20 px-5 py-4 text-sm font-semibold transition hover:border-ink"
+                className="flex items-center gap-2 rounded-full border border-indigo/70 bg-cream/40 backdrop-blur-sm px-5 py-4 text-sm font-semibold transition hover:border-ink"
               >
                 <RotateCcw className="h-4 w-4" /> Clear
               </button>

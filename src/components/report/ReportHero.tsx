@@ -5,15 +5,17 @@ import { ArrowRight } from "lucide-react";
 import { useBooking } from "../home/BookingProvider";
 import { LifeMapBook } from "./LifeMapBook";
 import VedicChakra, { Sparkle } from "../home/VedicChakra";
+import { Leaves } from "../shared/Ornaments";
 
 export { CHAPTERS, ROMAN } from "./chapters";
 
 export function ReportHero() {
   const { openBooking } = useBooking();
   return (
-    <section className="relative overflow-hidden pb-24 pt-32 sm:pt-36 lg:pb-32">
-      <div className="pointer-events-none absolute -right-40 top-10 h-[700px] w-[900px] rounded-full bg-dawn/50 blur-3xl" />
-      <div className="pointer-events-none absolute -left-40 bottom-0 h-[420px] w-[420px] rounded-full bg-astro-soft/70 blur-3xl" />
+    <section className="bg-dawn-wash relative overflow-hidden pb-24 pt-32 sm:pt-36 lg:pb-32 isolate">
+      <Leaves variant="bottom" />
+      <div className="pointer-events-none absolute -right-40 top-10 h-[700px] w-[900px] rounded-full bg-glow/50 blur-3xl" />
+      <div className="pointer-events-none absolute -left-40 bottom-0 h-[420px] w-[420px] rounded-full bg-blush/80 blur-3xl" />
       <VedicChakra className="spin-slow pointer-events-none absolute -right-56 top-0 hidden h-[820px] w-[820px] text-gold opacity-[0.18] lg:block" />
 
       <div className="relative mx-auto grid max-w-7xl items-center gap-20 px-5 sm:px-8 lg:grid-cols-12 lg:gap-12">
@@ -23,7 +25,7 @@ export function ReportHero() {
             Personalised report & journey
           </p>
           <h1
-            className="rise mt-6 text-balance font-display text-[2.6rem] font-light leading-[1.06] tracking-tight sm:text-6xl lg:text-[clamp(2.6rem,3.9vw,3.6rem)]"
+            className="rise mt-6 text-balance font-display text-[2.6rem] font-normal leading-[1.06] tracking-tight sm:text-6xl lg:text-[clamp(2.6rem,3.9vw,3.6rem)]"
             style={{ animationDelay: "80ms" }}
           >
             <span className="lg:whitespace-nowrap">
@@ -45,14 +47,14 @@ export function ReportHero() {
           >
             <button
               onClick={() => openBooking()}
-              className="group flex items-center gap-2 rounded-full bg-ink px-5 py-3.5 font-semibold sm:px-7 sm:py-4 text-paper shadow-[0_14px_30px_-12px_rgba(28,24,68,0.6)] ring-1 ring-inset ring-gold/45 transition hover:bg-astro"
+              className="group flex items-center gap-2 rounded-full bg-ink px-5 py-3.5 font-semibold sm:px-7 sm:py-4 text-paper shadow-[0_18px_40px_-18px_rgba(34,26,76,0.6)] transition hover:bg-violet"
             >
               Get my report
               <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
             </button>
             <a
               href="#journey"
-              className="rounded-full border border-ink/20 bg-card/60 px-5 py-3.5 sm:px-7 sm:py-4 font-semibold backdrop-blur transition hover:border-ink"
+              className="rounded-full border border-indigo/70 bg-cream/40 backdrop-blur-sm px-5 py-3.5 sm:px-7 sm:py-4 font-medium text-indigo transition hover:bg-cream/80"
             >
               See the journey
             </a>
@@ -86,7 +88,7 @@ export function ReportHero() {
           style={{ animationDelay: "320ms" }}
         >
           <LifeMapBook onBook={() => openBooking()} />
-          <Sparkle className="twinkle absolute -left-2 top-1/3 hidden h-6 w-6 text-gold sm:block" />
+          <Sparkle className="twinkle absolute -left-2 top-1/3 hidden h-6 w-6 text-sparkle sm:block" />
           <Sparkle className="twinkle absolute -right-2 top-6 h-4 w-4 text-gold-deep [animation-delay:1.2s]" />
         </div>
       </div>

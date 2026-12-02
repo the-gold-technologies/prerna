@@ -43,12 +43,12 @@ export function ContactWays() {
 
   return (
     <Reveal delay={120} className="mx-auto mt-12 max-w-4xl sm:mt-16">
-      <div className="overflow-hidden rounded-2xl border border-line/80 bg-card/90 shadow-[0_20px_50px_-25px_rgba(28,24,68,0.25)] backdrop-blur">
+      <div className="overflow-hidden rounded-2xl border border-line/80 bg-card/90 shadow-[0_20px_50px_-25px_rgba(34,26,76,0.25)] backdrop-blur">
         <div className="grid grid-cols-1 divide-y divide-line/70 sm:grid-cols-3 sm:divide-y-0 sm:divide-x">
           {WAYS.map(({ Icon, title, text, action, href }) => {
             const inner = (
               <>
-                <span className="grid h-10 w-10 place-items-center rounded-full bg-ink text-gold-soft ring-1 ring-inset ring-gold/45 transition duration-300 group-hover:scale-105">
+                <span className="grid h-10 w-10 place-items-center rounded-full bg-ink text-gold-soft transition duration-300 group-hover:scale-105">
                   <Icon className="h-4 w-4" strokeWidth={1.8} />
                 </span>
                 <span className="mt-3 flex items-center justify-center gap-1 font-display text-lg font-medium text-ink transition group-hover:text-gold-deep sm:text-xl">

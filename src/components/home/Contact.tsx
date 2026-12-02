@@ -132,10 +132,10 @@ export default function Contact() {
         </div>
 
         <Reveal className="p-7 sm:p-12 lg:p-16">
-          <p className="text-xs font-semibold uppercase tracking-[0.28em] text-gold-deep">
+          <p className="text-xs font-semibold uppercase tracking-[0.28em] text-gold-deep eyebrow-lotus">
             Contact us
           </p>
-          <h2 className="mt-4 font-display text-5xl font-light leading-[1.05] sm:text-6xl">
+          <h2 className="mt-4 font-display text-5xl font-normal leading-[1.05] sm:text-6xl">
             We&apos;d love to <em className="text-spirit">hear</em> from you.
           </h2>
           <p className="mt-5 max-w-md leading-relaxed text-ink-2">
@@ -190,7 +190,7 @@ export default function Contact() {
               />
               <button
                 type="submit"
-                className="group mt-2 flex items-center justify-center gap-2 rounded-full bg-ink px-7 py-4 font-semibold text-paper transition ring-1 ring-inset ring-gold/45 hover:bg-astro sm:col-span-2 sm:justify-self-start"
+                className="group mt-2 flex items-center justify-center gap-2 rounded-full bg-ink px-7 py-4 font-semibold text-paper transition shadow-[0_18px_40px_-18px_rgba(34,26,76,0.6)] hover:bg-violet sm:col-span-2 sm:justify-self-start"
               >
                 Send message
                 <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />

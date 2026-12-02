@@ -6,9 +6,9 @@ import { ArrowRight } from "lucide-react";
 import { useBooking } from "../home/BookingProvider";
 
 const primary =
-  "group inline-flex items-center justify-center gap-2 rounded-full bg-ink px-7 py-4 font-semibold text-paper ring-1 ring-inset ring-gold/45 transition hover:bg-astro";
+  "group inline-flex items-center justify-center gap-2 rounded-full bg-ink px-7 py-4 font-semibold text-paper shadow-[0_18px_40px_-18px_rgba(34,26,76,0.6)] transition hover:bg-violet";
 const secondary =
-  "inline-flex items-center justify-center rounded-full border border-ink/25 bg-paper/60 px-7 py-4 font-semibold backdrop-blur transition hover:border-ink hover:bg-card";
+  "inline-flex items-center justify-center rounded-full border border-indigo/70 bg-cream/40 backdrop-blur-sm px-7 py-4 font-medium text-indigo transition hover:bg-cream/80";
 
 /* Opens the shared booking modal. */
 export function BookButton({

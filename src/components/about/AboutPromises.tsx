@@ -10,9 +10,10 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import Reveal from "../home/Reveal";
+import { Leaves } from "../shared/Ornaments";
 
 const eyebrow =
-  "text-xs font-semibold uppercase tracking-[0.28em] text-gold-deep";
+  "text-xs font-semibold uppercase tracking-[0.28em] text-gold-deep eyebrow-lotus";
 
 const PROMISES = [
   {
@@ -49,11 +50,12 @@ const PROMISES = [
 
 export function AboutPromises() {
   return (
-    <section className="py-24 lg:py-32">
+    <section className="py-24 lg:py-32 relative isolate overflow-hidden">
+      <Leaves variant="bottom" />
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <Reveal className="max-w-2xl">
           <p className={eyebrow}>How we work</p>
-          <h2 className="mt-4 font-display text-4xl font-light leading-[1.08] sm:text-5xl">
+          <h2 className="mt-4 font-display text-4xl font-normal leading-[1.08] sm:text-5xl">
             Calculated with care.{" "}
             <em className="text-psych">Explained without mystery.</em>
           </h2>
@@ -66,7 +68,7 @@ export function AboutPromises() {
               delay={(i % 3) * 80}
               className="border-b border-line py-8 sm:pr-10"
             >
-              <span className="grid h-11 w-11 place-items-center rounded-full bg-ink text-gold-soft ring-1 ring-inset ring-gold/45">
+              <span className="grid h-11 w-11 place-items-center rounded-full bg-ink text-gold-soft">
                 <Icon className="h-4 w-4" strokeWidth={1.8} />
               </span>
               <h3 className="mt-5 font-display text-2xl">{t}</h3>
