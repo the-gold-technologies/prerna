@@ -56,9 +56,9 @@ export default function FreeInsight() {
         />
         <div className="pointer-events-none absolute -left-32 top-1/2 h-[520px] w-[520px] -translate-y-1/2 rounded-full bg-astro/50 blur-3xl" />
 
-        <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-6 py-20 sm:px-10 lg:grid-cols-2 lg:gap-20 lg:py-28">
+        <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-5 py-16 sm:gap-12 sm:px-10 sm:py-20 lg:grid-cols-2 lg:gap-20 lg:py-28">
           {/* Visual */}
-          <Reveal className="relative mx-auto w-full max-w-[420px]">
+          <Reveal className="relative mx-auto w-full max-w-[280px] sm:max-w-[380px] lg:max-w-[420px]">
             <NumberRing
               active={result?.lifePathNumber}
               className="h-auto w-full"
@@ -87,43 +87,43 @@ export default function FreeInsight() {
           </Reveal>
 
           {/* Form / Result */}
-          <Reveal delay={120}>
+          <Reveal delay={120} className="min-w-0">
             {!result ? (
               <>
                 <p className="text-xs font-semibold uppercase tracking-[0.28em] text-gold-soft">
                   Free · 1 minute
                 </p>
-                <h2 className="mt-4 font-display text-5xl font-normal leading-[1.05] sm:text-6xl">
+                <h2 className="mt-4 font-display text-4xl font-normal leading-[1.05] sm:text-5xl lg:text-6xl">
                   What do your <em>numbers</em> say?
                 </h2>
                 <form
                   onSubmit={submit}
-                  className="mt-10 grid gap-x-6 gap-y-5 sm:grid-cols-2"
+                  className="mt-8 grid gap-x-6 gap-y-5 sm:mt-10 sm:grid-cols-2"
                 >
                   <input
                     required
-                    className={`${field} sm:col-span-2`}
+                    className={`${field} min-w-0 sm:col-span-2`}
                     placeholder="Full name"
                     value={form.name}
                     onChange={set("name")}
                     autoComplete="name"
                     aria-label="Full name"
                   />
-                  <label className="grid text-xs uppercase tracking-[0.15em] text-paper/55">
+                  <label className="grid min-w-0 text-xs uppercase tracking-[0.15em] text-paper/55">
                     Date of birth
                     <input
                       required
                       type="date"
-                      className={field}
+                      className={`${field} min-w-0`}
                       value={form.dob}
                       onChange={set("dob")}
                     />
                   </label>
-                  <label className="grid text-xs uppercase tracking-[0.15em] text-paper/55">
+                  <label className="grid min-w-0 text-xs uppercase tracking-[0.15em] text-paper/55">
                     Birth time
                     <input
                       type="time"
-                      className={field}
+                      className={`${field} min-w-0`}
                       value={form.time}
                       onChange={set("time")}
                     />

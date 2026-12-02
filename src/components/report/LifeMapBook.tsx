@@ -73,7 +73,7 @@ function CoverPage() {
       </p>
       <div className="mt-2.5 h-px w-12 bg-gold sm:mt-4 sm:w-16" />
       <div className="relative mx-auto my-auto aspect-square w-[62%] sm:w-[64%]">
-        <div className="absolute inset-0 rounded-full bg-[radial-gradient(circle,rgba(235,232,247,0.9),transparent_70%)]" />
+        <div className="absolute inset-0 rounded-full bg-[radial-gradient(circle,rgba(242,228,226,0.9),transparent_70%)]" />
         <ZodiacWheel className="spin-slow relative h-full w-full text-astro" />
       </div>
       <dl className="grid grid-cols-3 gap-1 border-t border-line pt-2.5 sm:gap-3 sm:pt-4">
@@ -364,7 +364,7 @@ export function LifeMapBook({ onBook }: { onBook: () => void }) {
           </div>
           {/* page block edges */}
           <div className="absolute inset-x-1 -bottom-1 top-1 rounded-[14px] bg-sand" />
-          <div className="absolute inset-x-0.5 -bottom-[3px] top-0.5 rounded-[14px] bg-[#efe4cf]" />
+          <div className="absolute inset-x-0.5 -bottom-[3px] top-0.5 rounded-[14px] bg-sand" />
 
           <div
             ref={bookRef}

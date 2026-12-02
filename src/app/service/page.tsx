@@ -23,8 +23,8 @@ export default function ConsultationsPage() {
       <Nav />
       <main>
         <ConsultHero />
-        <LifeWheel />
         <LensRows />
+        <LifeWheel />
         <SessionFlow />
         <WaysToBegin />
         <Faq />

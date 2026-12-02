@@ -748,3 +748,23 @@ h2 em {
   -webkit-mask: url("/images/lotus-mark.svg") center / contain no-repeat;
   mask: url("/images/lotus-mark.svg") center / contain no-repeat;
 }
+
+/* Pointer cursor on every clickable control (Tailwind v4 defaults buttons to `default`) */
+@layer base {
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  summary,
+  select,
+  label[for],
+  input[type="checkbox"],
+  input[type="radio"],
+  input[type="submit"],
+  input[type="button"],
+  input[type="range"] {
+    cursor: pointer;
+  }
+  button:disabled,
+  [aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+}

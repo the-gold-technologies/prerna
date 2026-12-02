@@ -15,7 +15,7 @@ export const PIPE = [
 export function ReportPipeline() {
   return (
     <section className="relative overflow-hidden bg-ink bg-midnight py-24 text-paper lg:py-28">
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_0%,rgba(59,52,136,0.7),transparent_60%)]" />
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_0%,rgba(49,39,99,0.7),transparent_60%)]" />
       <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
         <Reveal className="mx-auto max-w-2xl text-center">
           <p className="text-xs font-semibold uppercase tracking-[0.3em] text-gold-bright">

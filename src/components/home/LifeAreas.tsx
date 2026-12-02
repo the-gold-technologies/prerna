@@ -68,8 +68,8 @@ export default function LifeAreas() {
       className="mx-auto max-w-7xl px-5 py-24 sm:px-8 lg:py-32 relative isolate overflow-hidden"
     >
       <Leaves variant="bottom" />
-      <Reveal className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
-        <h2 className="max-w-xl font-display text-5xl font-normal leading-[1.05] sm:text-6xl">
+      <Reveal className="flex flex-col items-start justify-between gap-4 sm:gap-6 md:flex-row md:items-end">
+        <h2 className="max-w-xl font-display text-4xl font-normal leading-[1.05] sm:text-5xl lg:text-6xl">
           What&apos;s on your <em className="text-psych">mind?</em>
         </h2>
         <p className="max-w-xs text-ink-2">
@@ -78,22 +78,25 @@ export default function LifeAreas() {
       </Reveal>
 
       <Reveal delay={100}>
-        <ul className="mt-14 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+        <ul className="mt-10 grid grid-cols-2 gap-3 sm:mt-14 sm:grid-cols-3 lg:grid-cols-5">
           {LIFE_AREAS.map((a) => {
             const Icon = ICONS[a.id] ?? Sprout;
             return (
-              <li key={a.id}>
+              <li key={a.id} className="min-w-0">
                 <button
                   onClick={() => openBooking(a.title)}
-                  className="group flex h-full w-full flex-col items-start justify-between gap-10 rounded-3xl border border-line bg-card p-5 text-left transition duration-300 hover:-translate-y-1 hover:border-ink hover:shadow-[0_20px_40px_-24px_rgba(29,26,56,0.4)]"
+                  className="group flex h-full w-full flex-col items-start justify-between gap-6 rounded-3xl border border-line bg-card p-4 text-left transition duration-300 hover:-translate-y-1 hover:border-ink hover:shadow-[0_20px_40px_-24px_rgba(34,26,76,0.4)] sm:gap-10 sm:p-5"
                 >
                   <span className="flex w-full items-start justify-between">
-                    <span className="grid h-12 w-12 place-items-center rounded-full bg-sand text-ink transition group-hover:bg-ink group-hover:text-paper">
-                      <Icon className="h-5 w-5" strokeWidth={1.6} />
+                    <span className="grid h-10 w-10 place-items-center rounded-full bg-sand text-ink transition group-hover:bg-ink group-hover:text-paper sm:h-12 sm:w-12">
+                      <Icon
+                        className="h-4 w-4 sm:h-5 sm:w-5"
+                        strokeWidth={1.6}
+                      />
                     </span>
                     <ArrowUpRight className="h-4 w-4 text-ink-3 opacity-0 transition group-hover:opacity-100" />
                   </span>
-                  <span className="font-display text-2xl leading-tight">
+                  <span className="font-display text-xl leading-tight sm:text-2xl">
                     {a.title}
                   </span>
                 </button>

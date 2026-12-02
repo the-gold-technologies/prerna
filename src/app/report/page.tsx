@@ -22,10 +22,13 @@ export default function ReportPage() {
       <Nav />
       <main>
         <ReportHero />
-        <ReportPipeline />
-        <ReportDelivery />
+        {/* What's inside → how it's made → doubts answered → how it arrives.
+            FAQ sits mid-page so it doesn't butt against the closing CTA
+            (both use bg-card and each carries its own button). */}
         <JourneyPath />
+        <ReportPipeline />
         <ReportFaq />
+        <ReportDelivery />
       </main>
       <Closing />
     </BookingProvider>

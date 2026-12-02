@@ -73,38 +73,38 @@ export default function Report() {
       className="overflow-hidden bg-card py-24 lg:py-32 relative isolate"
     >
       <Leaves variant="diagonal" />
-      <div className="mx-auto grid max-w-7xl items-center gap-16 px-5 sm:px-8 lg:grid-cols-12 lg:gap-20">
+      <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 sm:px-8 lg:grid-cols-12 lg:gap-20">
         {/* Report card (left on desktop, below the copy on mobile) */}
-        <Reveal className="order-2 lg:order-1 lg:col-span-5">
+        <Reveal className="order-2 min-w-0 lg:order-1 lg:col-span-5">
           <div className="relative mx-auto w-full max-w-[26rem] pb-4 pt-6">
             {/* Pages stacked behind */}
             <div
               aria-hidden
-              className="absolute inset-x-6 bottom-0 top-10 rotate-[-4deg] rounded-[26px] border border-line bg-sand"
+              className="absolute inset-x-4 bottom-0 top-10 rotate-[-3.5deg] rounded-[26px] border border-line bg-sand sm:inset-x-6 sm:rotate-[-4deg]"
             />
             <div
               aria-hidden
-              className="absolute inset-x-3 bottom-2 top-8 rotate-[2.5deg] rounded-[26px] border border-line bg-astro-soft"
+              className="absolute inset-x-2 bottom-2 top-8 rotate-[2deg] rounded-[26px] border border-line bg-astro-soft sm:inset-x-3 sm:rotate-[2.5deg]"
             />
 
             <button
               onClick={() => router.push("/chart")}
               aria-label="Your life map: open the birth chart calculator"
-              className="group relative block w-full rounded-[26px] border border-line bg-paper p-3 text-left shadow-[0_40px_80px_-40px_rgba(29,26,56,0.45)] transition duration-300 hover:-translate-y-1.5 hover:shadow-[0_50px_90px_-40px_rgba(29,26,56,0.55)]"
+              className="group relative block w-full cursor-pointer rounded-[26px] border border-line bg-paper p-2.5 text-left shadow-[0_40px_80px_-40px_rgba(34,26,76,0.45)] transition duration-300 hover:-translate-y-1.5 hover:shadow-[0_50px_90px_-40px_rgba(34,26,76,0.55)] sm:p-3"
             >
               {/* Inner gold frame, like a printed page */}
-              <div className="rounded-[18px] border border-gold/35 px-5 pb-5 pt-6 sm:px-6">
+              <div className="rounded-[18px] border border-gold/35 px-4 pb-4 pt-5 sm:px-6 sm:pb-5 sm:pt-6">
                 {/* Header */}
-                <div className="flex items-start justify-between gap-4">
-                  <div>
-                    <p className="text-[10px] font-semibold uppercase tracking-[0.28em] text-gold-deep">
+                <div className="flex items-start justify-between gap-2 sm:gap-4">
+                  <div className="min-w-0">
+                    <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-gold-deep sm:tracking-[0.28em]">
                       PRERNA · Your birth chart
                     </p>
-                    <p className="mt-1.5 font-display text-[2rem] leading-none text-ink">
+                    <p className="mt-1.5 font-display text-[1.65rem] leading-none text-ink sm:text-[2rem]">
                       Your Life Map
                     </p>
                   </div>
-                  <span className="mt-1 rounded-full border border-line bg-card px-2.5 py-1 text-[10px] uppercase tracking-[0.18em] text-ink-3">
+                  <span className="mt-1 shrink-0 whitespace-nowrap rounded-full border border-line bg-card px-2.5 py-1 text-[10px] uppercase tracking-[0.18em] text-ink-3">
                     Rāśi · D1
                   </span>
                 </div>
@@ -114,12 +114,12 @@ export default function Report() {
                   {META.map(([k, v], i) => (
                     <div
                       key={k}
-                      className={`py-2.5 ${i > 0 ? "border-l border-line pl-3" : ""}`}
+                      className={`min-w-0 py-2.5 ${i > 0 ? "border-l border-line pl-2.5 sm:pl-3" : "pr-2"}`}
                     >
                       <dt className="text-[9px] uppercase tracking-[0.22em] text-ink-3">
                         {k}
                       </dt>
-                      <dd className="mt-0.5 truncate text-[12px] text-ink-2">
+                      <dd className="mt-0.5 truncate text-[11px] text-ink-2 sm:text-[12px]">
                         {v}
                       </dd>
                     </div>
@@ -199,11 +199,11 @@ export default function Report() {
                 </div>
 
                 {/* Graha strip */}
-                <div className="mt-5 flex justify-between">
+                <div className="mt-5 flex justify-between gap-1">
                   {GRAHAS.map((g) => (
                     <span
                       key={g}
-                      className="grid h-7 w-7 place-items-center rounded-full border border-line bg-card font-display text-[12px] text-ink-2 transition group-hover:border-gold/50"
+                      className="grid h-6 w-6 place-items-center rounded-full border border-line bg-card font-display text-[11px] text-ink-2 transition group-hover:border-gold/50 sm:h-7 sm:w-7 sm:text-[12px]"
                     >
                       {g}
                     </span>
@@ -211,9 +211,9 @@ export default function Report() {
                 </div>
 
                 {/* Footer bar */}
-                <div className="mt-5 flex items-center justify-between rounded-full bg-ink py-2.5 pl-5 pr-2.5 text-sm text-paper">
+                <div className="mt-5 flex items-center justify-between gap-2 rounded-full bg-ink py-2.5 pl-4 pr-2 text-xs text-paper sm:pl-5 sm:pr-2.5 sm:text-sm">
                   Opens with your birth details
-                  <span className="grid h-7 w-7 place-items-center rounded-full bg-gold text-ink transition group-hover:translate-x-0.5">
+                  <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-gold text-ink transition group-hover:translate-x-0.5">
                     <ArrowRight className="h-3.5 w-3.5" />
                   </span>
                 </div>
@@ -223,13 +223,13 @@ export default function Report() {
             {/* Seal */}
             <div
               aria-hidden
-              className="float absolute -right-3 top-0 grid h-[84px] w-[84px] place-items-center rounded-full bg-ink text-center ring-4 ring-card sm:-right-7"
+              className="float absolute right-1 top-1 grid h-[74px] w-[74px] place-items-center rounded-full bg-ink text-center ring-4 ring-card sm:-right-7 sm:top-0 sm:h-[84px] sm:w-[84px]"
             >
               <span className="absolute inset-1.5 rounded-full border border-dashed border-gold/50" />
-              <span className="font-display text-[13px] leading-tight text-gold-bright">
+              <span className="font-display text-[12px] leading-tight text-gold-bright sm:text-[13px]">
                 Free
                 <br />
-                <span className="text-[10px] uppercase tracking-[0.18em] text-paper/70">
+                <span className="text-[9px] uppercase tracking-[0.18em] text-paper/70 sm:text-[10px]">
                   instant
                 </span>
               </span>
@@ -238,25 +238,28 @@ export default function Report() {
         </Reveal>
 
         {/* Copy + birth details (right on desktop) */}
-        <Reveal delay={120} className="order-1 lg:order-2 lg:col-span-7">
-          <p className="text-xs font-semibold uppercase tracking-[0.28em] text-gold-deep eyebrow-lotus">
+        <Reveal
+          delay={120}
+          className="order-1 min-w-0 lg:order-2 lg:col-span-7"
+        >
+          <p className="eyebrow-lotus text-xs font-semibold uppercase tracking-[0.22em] text-gold-deep sm:tracking-[0.28em]">
             Your birth chart <span className="text-gold">·</span> Janma Kundali
           </p>
-          <h2 className="mt-5 max-w-2xl font-display text-4xl font-normal leading-[1.08] sm:text-5xl lg:text-[3.5rem]">
+          <h2 className="mt-4 max-w-2xl font-display text-4xl font-normal leading-[1.08] sm:mt-5 sm:text-5xl lg:text-[3.5rem]">
             Did you know your birth chart holds a map of{" "}
             <em className="text-astro">your whole life?</em>
           </h2>
-          <p className="mt-5 max-w-xl text-lg leading-relaxed text-ink-2">
+          <p className="mt-4 max-w-xl text-base leading-relaxed text-ink-2 sm:mt-5 sm:text-lg">
             Enter your birth details to see your lagna, planets, nakshatra and
             dasha periods, free and in seconds.
           </p>
 
           <form
             onSubmit={go}
-            className="mt-8 max-w-2xl rounded-[24px] border border-gold/30 bg-paper p-6 shadow-[0_30px_60px_-45px_rgba(34,26,76,0.45)] sm:p-7"
+            className="mt-7 max-w-2xl rounded-[24px] border border-gold/30 bg-paper p-5 shadow-[0_30px_60px_-45px_rgba(34,26,76,0.45)] sm:mt-8 sm:p-7"
           >
             <div className="grid gap-x-6 gap-y-5 sm:grid-cols-2">
-              <label className="sm:col-span-2">
+              <label className="min-w-0 sm:col-span-2">
                 <span className={lbl}>Name</span>
                 <input
                   className={field}
@@ -266,7 +269,7 @@ export default function Report() {
                   autoComplete="name"
                 />
               </label>
-              <label>
+              <label className="min-w-0">
                 <span className={lbl}>Date of birth</span>
                 <input
                   type="date"
@@ -278,7 +281,7 @@ export default function Report() {
                   onChange={(e) => setForm({ ...form, date: e.target.value })}
                 />
               </label>
-              <label>
+              <label className="min-w-0">
                 <span className={lbl}>Time of birth</span>
                 <input
                   type="time"
@@ -288,7 +291,7 @@ export default function Report() {
                   onChange={(e) => setForm({ ...form, time: e.target.value })}
                 />
               </label>
-              <div className="sm:col-span-2">
+              <div className="min-w-0 sm:col-span-2">
                 <span className={lbl}>Place of birth</span>
                 <PlaceInput
                   className={field}

@@ -25,12 +25,15 @@ export default function AboutPage() {
       <Nav />
       <main>
         <AboutHero />
+        {/* What PRERNA is */}
         <AboutStory />
-        <AboutQuote />
         <AboutLenses />
+        <AboutQuote />
+        {/* Who's behind it, and why to trust it */}
         <AboutFounder />
         <AboutNumbers />
         <AboutPromises />
+        {/* Who it's for: the last word before the closing invite */}
         <AboutForYou />
         <Closing showCta={false} />
       </main>

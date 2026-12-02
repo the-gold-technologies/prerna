@@ -35,10 +35,10 @@ export function LifeWheel() {
   return (
     <section
       id="areas"
-      className="relative scroll-mt-16 overflow-hidden bg-ink py-24 text-paper lg:py-32 isolate"
+      className="relative scroll-mt-16 overflow-hidden bg-ink bg-midnight py-24 text-paper lg:py-32 isolate"
     >
       <Leaves variant="top" />
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_25%_50%,rgba(59,52,136,0.6),transparent_60%)]" />
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_25%_50%,rgba(49,39,99,0.7),transparent_60%)]" />
       <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
         <Reveal className="max-w-2xl">
           <p className="text-xs font-semibold uppercase tracking-[0.3em] text-gold-bright">
@@ -167,7 +167,7 @@ export function LifeWheel() {
 
             <div className="mt-9 grid gap-8 border-t border-paper/15 pt-8 sm:grid-cols-2">
               <div>
-                <p className="text-[11px] font-semibold uppercase tracking-[0.25em] text-[#a99be0]">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.25em] text-peach-gold">
                   Vedic lens
                 </p>
                 <p className="mt-2 text-sm text-paper/60">
@@ -183,7 +183,7 @@ export function LifeWheel() {
                 </ul>
               </div>
               <div>
-                <p className="text-[11px] font-semibold uppercase tracking-[0.25em] text-[#c9a8e8]">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.25em] text-sparkle">
                   Psychology lens
                 </p>
                 <p className="mt-2 text-sm text-paper/60">

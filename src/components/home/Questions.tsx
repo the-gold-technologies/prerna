@@ -59,7 +59,7 @@ export default function Questions() {
     >
       <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 sm:px-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14">
         <Reveal className="relative mx-auto w-full max-w-[440px]">
-          <div className="arch relative aspect-[4/5] w-full bg-sand shadow-[0_40px_80px_-40px_rgba(29,26,56,0.5)]">
+          <div className="arch relative aspect-[4/5] w-full bg-sand shadow-[0_40px_80px_-40px_rgba(34,26,76,0.5)]">
             {QUESTIONS.map((item, n) => (
               <Image
                 key={item.img}

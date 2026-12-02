@@ -31,7 +31,7 @@ export default function HowItWorks() {
           <p className="text-xs font-semibold uppercase tracking-[0.28em] text-gold-deep eyebrow-lotus">
             How it works
           </p>
-          <h2 className="mt-4 font-display text-5xl font-normal leading-[1.05] sm:text-6xl">
+          <h2 className="mt-4 font-display text-4xl font-normal leading-[1.05] sm:text-5xl lg:text-6xl">
             From a question to <em className="text-psych">clarity</em>, in three
             steps.
           </h2>
@@ -49,20 +49,22 @@ export default function HowItWorks() {
         <ol className="space-y-4">
           {STEPS.map(({ Icon, title, text }, i) => (
             <Reveal as="li" key={title} delay={i * 120}>
-              <div className="flex gap-5 rounded-3xl border border-line bg-paper p-6 sm:gap-7 sm:p-8">
-                <div className="flex flex-col items-center">
-                  <span className="grid h-14 w-14 place-items-center rounded-full bg-ink text-gold-soft">
-                    <Icon className="h-6 w-6" strokeWidth={1.6} />
+              <div className="flex gap-4 rounded-3xl border border-line bg-paper p-5 sm:gap-7 sm:p-8">
+                <div className="flex shrink-0 flex-col items-center">
+                  <span className="grid h-12 w-12 place-items-center rounded-full bg-ink text-gold-soft sm:h-14 sm:w-14">
+                    <Icon className="h-5 w-5 sm:h-6 sm:w-6" strokeWidth={1.6} />
                   </span>
                 </div>
-                <div>
-                  <p className="font-display text-lg text-gold-deep">
+                <div className="min-w-0">
+                  <p className="font-display text-base text-gold-deep sm:text-lg">
                     Step {i + 1}
                   </p>
-                  <h3 className="font-display text-3xl leading-tight">
+                  <h3 className="font-display text-2xl leading-tight sm:text-3xl">
                     {title}
                   </h3>
-                  <p className="mt-2 leading-relaxed text-ink-2">{text}</p>
+                  <p className="mt-2 text-sm leading-relaxed text-ink-2 sm:text-base">
+                    {text}
+                  </p>
                 </div>
               </div>
             </Reveal>

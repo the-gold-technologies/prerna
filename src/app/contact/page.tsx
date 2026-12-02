@@ -4,7 +4,7 @@ import Nav from "@/components/home/Nav";
 import Contact from "@/components/home/Contact";
 import Faq from "@/components/home/Faq";
 import Closing from "@/components/home/Closing";
-import { ContactIntro } from "@/components/contact";
+import { ContactIntro, ContactWays } from "@/components/contact";
 
 export const metadata: Metadata = {
   title: "Contact — PRERNA",
@@ -18,7 +18,15 @@ export default function ContactPage() {
       <Nav />
       <main>
         <ContactIntro />
-        <Contact />
+        <div className="px-5 sm:px-8">
+          <ContactWays />
+        </div>
+        {/* Form first: it's the main reason people open this page */}
+        <div className="pt-12 sm:pt-16">
+          <Contact />
+        </div>
+        {/* Other ways to reach us */}
+
         <Faq showWriteToUs={false} />
         <Closing showCta={false} />
       </main>
