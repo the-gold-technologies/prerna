@@ -17,7 +17,7 @@ const FOOTER = [
       { label: "About us", href: "/about" },
       { label: "Services", href: "/service" },
       { label: "Personalised Report", href: "/report" },
-      { label: "Three paths", href: "/#paths" },
+      { label: "Free snapshot", href: "/#free-insight" },
     ],
   },
   // Hidden until these pages get the new design:
@@ -338,6 +338,17 @@ export default function Closing({ showCta = true }: { showCta?: boolean }) {
             </div>
             <p className="mt-4 text-xs text-cream/65 sm:text-sm">
               © 2026 PRERNA. All rights reserved.
+            </p>
+            <p className="mt-4 text-center text-[11px] text-cream/60 md:-mt-4 md:text-right">
+              Designed &amp; developed by{" "}
+              <a
+                href="https://thegoldtechnologies.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline underline-offset-2 transition hover:text-cream"
+              >
+                TGT
+              </a>
             </p>
           </div>
         </div>

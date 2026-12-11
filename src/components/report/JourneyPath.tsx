@@ -7,48 +7,30 @@ import Reveal from "../home/Reveal";
 import { useBooking } from "../home/BookingProvider";
 import { Sparkle } from "../home/VedicChakra";
 import { Lotus } from "../home/art";
+import { ASTRO_STAGES, ASTRO_STEPS } from "@/data/astrotherapy";
 
 const eyebrow =
   "text-xs font-semibold uppercase tracking-[0.3em] text-gold-deep eyebrow-lotus";
 
-export const STAGES = [
-  {
-    t: "Know Yourself",
-    d: "Discover your natural blueprint through your birth chart and personality.",
-    img: "/images/stage-know-yourself.jpg",
-    tags: ["Astrology data", "Assessments"],
-  },
-  {
-    t: "Your Patterns",
-    d: "Understand the emotions and choices that keep repeating in your life.",
-    img: "/images/stage-patterns.jpg",
-    tags: ["Psychological questions", "Personalised results"],
-  },
-  {
-    t: "Relationships",
-    d: "Build deeper, healthier bonds with partners, family and friends.",
-    img: "/images/stage-relationships.jpg",
-    tags: ["Compatibility", "Content & exercises"],
-  },
-  {
-    t: "Strengths",
-    d: "Bring your hidden talents into the light and lean on them with confidence.",
-    img: "/images/stage-strengths.jpg",
-    tags: ["Assessments", "Recommendations"],
-  },
-  {
-    t: "Life Direction",
-    d: "Align your goals with the right timing for the big decisions ahead.",
-    img: "/images/stage-direction.jpg",
-    tags: ["Dasha timing", "Consultation"],
-  },
-  {
-    t: "Purpose & Peace",
-    d: "Anchor lasting calm with daily practices and ongoing 1-1 support.",
-    img: "/images/stage-peace.jpg",
-    tags: ["Practices", "Ongoing support"],
-  },
+/* What each step draws on, shown as tags under the active step. */
+const TAGS = [
+  ["Birth chart", "Sun, Moon & Ascendant"],
+  ["Astrology data", "Personalised results"],
+  ["Compatibility", "Content & exercises"],
+  ["Core numbers", "Recommendations"],
+  ["Dasha timing", "Personal year"],
+  ["Daily practices", "Optional 1-1 support"],
 ];
+
+/* The six Astrotherapy steps (copy from @/data/astrotherapy). */
+export const STAGES = ASTRO_STEPS.map((st, i) => ({
+  t: st.title,
+  d: st.text,
+  img: st.img,
+  tags: TAGS[i],
+  stage: st.stage,
+  si: st.si,
+}));
 
 // node positions in % of the 1200×640 stage
 export const NODES = [
@@ -132,9 +114,10 @@ export function JourneyPath() {
       <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
         <Reveal className="flex flex-col items-center text-center">
           <div className="mx-auto max-w-2xl">
-            <p className={eyebrow}>The self-discovery journey</p>
+            <p className={eyebrow}>The Astrotherapy journey</p>
             <h2 className="mt-4 font-display text-4xl font-normal leading-[1.08] sm:text-5xl">
-              Six stages, <em className="text-psych">one path upward.</em>
+              Three stages, six steps,{" "}
+              <em className="text-psych">one path upward.</em>
             </h2>
           </div>
         </Reveal>
@@ -256,6 +239,9 @@ export function JourneyPath() {
             <p className="font-display text-7xl font-normal text-gold/60">
               {String(a + 1).padStart(2, "0")}
             </p>
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold-deep">
+              {s.stage.title} · {s.stage.idea}
+            </p>
             <h3 className="mt-1 font-display text-4xl text-ink">{s.t}</h3>
             <p className="mt-3 text-lg leading-relaxed text-ink-2">{s.d}</p>
             <div className="mt-4 flex flex-wrap gap-2">
@@ -271,25 +257,43 @@ export function JourneyPath() {
           </div>
         </div>
 
-        {/* mobile: stacked stops */}
-        <ol className="mt-10 space-y-8 border-l border-dashed border-gold/60 pl-8 md:hidden">
-          {STAGES.map((st, n) => (
-            <li key={st.t} className="relative">
-              <span className="absolute -left-[3.15rem] top-0 grid h-9 w-9 place-items-center rounded-full bg-gold font-display text-ink">
-                {n + 1}
-              </span>
-              <h3 className="font-display text-2xl">{st.t}</h3>
-              <p className="mt-1 text-ink-2">{st.d}</p>
-            </li>
+        {/* mobile: stacked stops, grouped by stage */}
+        <div className="mt-10 space-y-10 md:hidden">
+          {ASTRO_STAGES.map((stage, si) => (
+            <div key={stage.title}>
+              <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-gold-deep">
+                Stage {si + 1} · {stage.system}
+              </p>
+              <h3 className="mt-1 font-display text-2xl text-ink">
+                {stage.title}{" "}
+                <span lang="hi" className="text-lg text-gold-deep">
+                  {stage.hindi}
+                </span>
+              </h3>
+              <ol className="mt-5 space-y-6 border-l border-dashed border-gold/60 pl-8">
+                {STAGES.filter((st) => st.si === si).map((st) => {
+                  const n = STAGES.indexOf(st);
+                  return (
+                    <li key={st.t} className="relative">
+                      <span className="absolute -left-[3.15rem] top-0 grid h-9 w-9 place-items-center rounded-full bg-gold font-display text-ink">
+                        {n + 1}
+                      </span>
+                      <h4 className="font-display text-xl">{st.t}</h4>
+                      <p className="mt-1 text-ink-2">{st.d}</p>
+                    </li>
+                  );
+                })}
+              </ol>
+            </div>
           ))}
-        </ol>
+        </div>
 
         <div className="mt-2 flex justify-center md:-mt-4">
           <button
             onClick={() => openBooking()}
             className="group flex items-center gap-2 rounded-full bg-ink px-7 py-4 font-semibold text-paper shadow-[0_18px_40px_-18px_rgba(34,26,76,0.6)] transition hover:bg-violet"
           >
-            Begin the journey
+            Get my report · ₹499
             <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
           </button>
         </div>

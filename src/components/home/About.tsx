@@ -173,15 +173,26 @@ export default function About() {
               </h2>
 
               <p className="mt-4 text-lg font-semibold leading-snug text-indigo sm:text-xl lg:mt-5 xl:text-[1.375rem]">
-                A deeper understanding.
-                <br />A more conscious you.
+                Why we exist.
+                <br />A space for self-discovery and conscious living.
               </p>
 
               <p className="mx-auto mt-5 max-w-lg text-[15px] leading-relaxed text-ink-2 sm:text-[17px] lg:mx-0 lg:mt-6 xl:text-lg xl:leading-[1.75]">
-                PRERNA is a holistic wellness platform that brings together
-                Astrology, Psychology and Spirituality — to help you explore
-                your inner world, uncover patterns and live with greater
-                clarity, balance and purpose.
+                So many of us move through life without pausing to ask who we
+                really are, why the same patterns keep returning, and what we
+                are truly here to do. PRERNA — meaning <em>inspiration</em> —
+                was created to be that pause.
+              </p>
+
+              <p className="mx-auto mt-4 max-w-lg text-[15px] leading-relaxed text-ink-2 sm:text-[17px] lg:mx-0 xl:text-lg xl:leading-[1.75]">
+                Through our signature approach,{" "}
+                <strong className="font-semibold text-indigo">
+                  Astro-Therapy
+                </strong>
+                , we bring together the wisdom of Vedic Astrology, the depth of
+                Psychology and the light of Spirituality — so you can know
+                yourself, understand the why, and live your purpose with
+                presence and peace.
               </p>
             </Reveal>
 

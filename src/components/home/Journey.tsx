@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import {
   ArrowRight,
@@ -14,99 +14,36 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import Reveal from "./Reveal";
-import { useBooking } from "./BookingProvider";
+import { ASTRO_STAGES, ASTRO_STEPS } from "@/data/astrotherapy";
 
-type Stage = {
-  title: string;
-  Icon: LucideIcon;
-  text: string;
-  img: string;
-  alt: string;
-};
+/* One icon per step, in order. Copy lives in @/data/astrotherapy. */
+const ICONS: LucideIcon[] = [UserRound, Repeat, Heart, Star, Compass, Sun];
 
-const STAGES: Stage[] = [
-  {
-    title: "Know Yourself",
-    Icon: UserRound,
-    text: "Discover your natural blueprint through your birth chart and personality.",
-    img: "/images/stage-know-yourself.jpg",
-    alt: "A person standing on a rock facing a powerful waterfall",
-  },
-  {
-    title: "Your Patterns",
-    Icon: Repeat,
-    text: "Understand the emotions and choices that keep repeating in your life.",
-    img: "/images/stage-patterns.jpg",
-    alt: "Rolling ocean waves at dusk",
-  },
-  {
-    title: "Relationships",
-    Icon: Heart,
-    text: "Build deeper, healthier bonds with partners, family and friends.",
-    img: "/images/stage-relationships.jpg",
-    alt: "A family holding hands on a beach at sunset",
-  },
-  {
-    title: "Strengths",
-    Icon: Star,
-    text: "Bring your hidden talents into the light and lean on them with confidence.",
-    img: "/images/stage-strengths.jpg",
-    alt: "A climber scaling a rock overhang above the sea",
-  },
-  {
-    title: "Life Direction",
-    Icon: Compass,
-    text: "Align your goals with the right timing for the big decisions ahead.",
-    img: "/images/stage-direction.jpg",
-    alt: "An open road leading through red rock towards a mountain",
-  },
-  {
-    title: "Purpose & Peace",
-    Icon: Sun,
-    text: "Anchor lasting calm with daily practices and ongoing 1-1 support.",
-    img: "/images/stage-peace.jpg",
-    alt: "A lotus flower glowing in soft light",
-  },
-];
+const STAGES = ASTRO_STAGES;
+const STEPS = ASTRO_STEPS.map((step, i) => ({ ...step, Icon: ICONS[i] }));
 
 const STEP_MS = 6800;
 
 export default function Journey() {
-  const { openBooking } = useBooking();
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
-  const railRef = useRef<HTMLDivElement>(null);
-  const cardRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
-  // auto-advance through the stages
+  // auto-advance through the six steps
   useEffect(() => {
     if (paused) return;
     const t = setInterval(
-      () => setActive((n) => (n + 1) % STAGES.length),
+      () => setActive((n) => (n + 1) % STEPS.length),
       STEP_MS
     );
     return () => clearInterval(t);
   }, [paused]);
-
-  // keep the active card visible in the horizontal rail (mobile), without moving the page
-  useEffect(() => {
-    const rail = railRef.current;
-    const card = cardRefs.current[active];
-    if (!rail || !card || rail.scrollWidth <= rail.clientWidth) return;
-    const r = rail.getBoundingClientRect();
-    const c = card.getBoundingClientRect();
-    rail.scrollTo({
-      left: rail.scrollLeft + (c.left - r.left) - r.width / 2 + c.width / 2,
-      behavior: "smooth",
-    });
-  }, [active]);
 
   const select = (i: number) => {
     setActive(i);
     setPaused(true);
   };
 
-  const s = STAGES[active];
+  const s = STEPS[active];
 
   return (
     <section
@@ -118,101 +55,110 @@ export default function Journey() {
       <Reveal className="mx-auto max-w-3xl px-5 text-center sm:px-8">
         <span className="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-card px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.22em] text-gold-deep">
           <Sparkles className="h-3.5 w-3.5" />
-          The self-discovery journey
+          Our signature approach
         </span>
         <h2 className="mt-6 font-display text-5xl font-normal leading-[1.02] sm:text-7xl">
-          Six steps <em>inward.</em>
+          The <em>Astrotherapy</em> journey
         </h2>
         <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-ink-2">
-          A guided, personal 1-1 journey from understanding yourself to living
-          with purpose and peace. Click any stage to explore what it includes.
+          Three stages, three systems, six steps inward, blended into one
+          unified framework.
         </p>
       </Reveal>
 
-      {/* Stage rail — timeline stepper */}
-      <Reveal delay={100}>
-        <div
-          ref={railRef}
-          className="mx-auto mt-10 max-w-[1080px] snap-x snap-mandatory overflow-x-auto px-4 pb-12 pt-2 [scrollbar-width:none] sm:px-6 [&::-webkit-scrollbar]:hidden"
-        >
-          <div
-            role="tablist"
-            aria-label="Journey stages"
-            className="flex w-max lg:grid lg:w-full lg:grid-cols-6"
-          >
-            {STAGES.map(({ title, Icon }, i) => {
-              const on = active === i;
-              const done = i < active;
-              const last = i === STAGES.length - 1;
-              return (
-                <button
-                  key={title}
-                  ref={(el) => {
-                    cardRefs.current[i] = el;
-                  }}
-                  role="tab"
-                  aria-selected={on}
-                  aria-controls="journey-panel"
-                  onClick={() => select(i)}
-                  className="group relative flex w-[128px] shrink-0 snap-center cursor-pointer flex-col items-center px-2 text-center outline-none sm:w-[150px] lg:w-auto"
+      {/* Three stages, each with its system and two steps */}
+      <div className="mx-auto mt-12 grid max-w-6xl gap-4 px-5 sm:px-8 md:grid-cols-3">
+        {STAGES.map((stage, si) => {
+          const on = s.si === si;
+          return (
+            <Reveal key={stage.title} delay={si * 100}>
+              <div
+                className={`h-full rounded-[28px] border p-6 transition-all duration-500 sm:p-7 ${
+                  on
+                    ? "border-gold/50 bg-card shadow-[0_24px_50px_-30px_rgba(34,26,76,0.45)]"
+                    : "border-line bg-paper"
+                }`}
+              >
+                <div className="flex items-baseline justify-between gap-3">
+                  <p className="text-xs font-semibold uppercase tracking-[0.22em] text-gold-deep">
+                    Stage {si + 1}
+                  </p>
+                  <p className="text-xs uppercase tracking-[0.18em] text-ink-3">
+                    {stage.pillar}
+                  </p>
+                </div>
+                <h3 className="mt-3 font-display text-3xl leading-tight">
+                  {stage.title}
+                </h3>
+                <p lang="hi" className="mt-1 text-lg text-gold-deep">
+                  {stage.hindi}
+                </p>
+                <p className="mt-4 text-sm text-ink-2">
+                  <span className="font-semibold text-ink">{stage.system}</span>
+                  {" · "}
+                  {stage.idea}
+                </p>
+
+                <div
+                  role="tablist"
+                  aria-label={`${stage.title} steps`}
+                  className="mt-5 grid gap-2"
                 >
-                  {/* Connector to the next stage */}
-                  {!last && (
-                    <span
-                      aria-hidden
-                      className="absolute left-[calc(50%+36px)] right-[calc(-50%+36px)] top-7 h-px overflow-hidden rounded-full bg-line"
-                    >
-                      {done && <span className="absolute inset-0 bg-gold" />}
-                      {on && (
+                  {stage.steps.map((step, k) => {
+                    const i = si * 2 + k;
+                    const sel = active === i;
+                    const StepIcon = ICONS[i];
+                    return (
+                      <button
+                        key={step.title}
+                        role="tab"
+                        aria-selected={sel}
+                        aria-controls="journey-panel"
+                        onClick={() => select(i)}
+                        className={`group relative flex cursor-pointer items-center gap-3 overflow-hidden rounded-2xl border px-4 py-3 text-left transition ${
+                          sel
+                            ? "border-ink bg-ink text-paper"
+                            : "border-line bg-card text-ink-2 hover:border-gold/60 hover:text-ink"
+                        }`}
+                      >
                         <span
-                          key={`${active}-${paused}`}
-                          className={`absolute inset-y-0 left-0 bg-gold ${paused ? "w-0" : "stage-progress"}`}
-                          style={
-                            paused
-                              ? undefined
-                              : { animationDuration: `${STEP_MS}ms` }
-                          }
+                          className={`font-display text-sm ${sel ? "text-gold-soft" : "text-gold-deep"}`}
+                        >
+                          0{i + 1}
+                        </span>
+                        <StepIcon
+                          className="h-4 w-4 shrink-0"
+                          strokeWidth={1.6}
                         />
-                      )}
-                    </span>
-                  )}
+                        <span className="font-display text-lg leading-tight">
+                          {step.title}
+                        </span>
+                        {sel && !paused && (
+                          <span
+                            key={active}
+                            aria-hidden
+                            className="stage-progress absolute bottom-0 left-0 h-0.5 bg-gold-soft"
+                            style={{ animationDuration: `${STEP_MS}ms` }}
+                          />
+                        )}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            </Reveal>
+          );
+        })}
+      </div>
 
-                  {/* Node */}
-                  <span
-                    className={`relative grid h-14 w-14 place-items-center rounded-full transition-all duration-700 group-focus-visible:ring-2 group-focus-visible:ring-gold group-focus-visible:ring-offset-4 group-focus-visible:ring-offset-paper ${
-                      on
-                        ? "bg-ink text-gold-soft shadow-[0_10px_24px_-10px_rgba(34,26,76,0.6)]"
-                        : done
-                          ? "border border-gold/50 bg-card text-gold-deep"
-                          : "border border-line bg-card text-ink-3 group-hover:border-gold/60 group-hover:text-gold-deep"
-                    }`}
-                  >
-                    <Icon className="h-5 w-5" strokeWidth={1.5} />
-                  </span>
-
-                  {/* Title */}
-                  <span
-                    className={`mt-4 whitespace-nowrap font-display text-[1.1rem] leading-tight transition-colors duration-700 sm:text-[1.3rem] ${
-                      on ? "text-ink" : "text-ink-3 group-hover:text-ink-2"
-                    }`}
-                  >
-                    {title}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-        </div>
-      </Reveal>
-
-      {/* Detail card — full photo with the stage text over it */}
-      <div className="px-3 sm:px-5">
+      {/* Detail card: full photo with the step text over it */}
+      <div className="mt-10 px-3 sm:px-5">
         <Reveal
           delay={150}
           className="mx-auto max-w-[1400px] rounded-[36px] border border-gold/25 bg-card p-2.5 shadow-[0_40px_90px_-50px_rgba(34,26,76,0.35)] sm:rounded-[48px] sm:p-3.5"
         >
-          <div className="relative min-h-[640px] overflow-hidden rounded-[28px] bg-sand sm:aspect-[21/9] sm:min-h-[560px] sm:rounded-[38px]">
-            {STAGES.map((st, i) => (
+          <div className="relative min-h-[560px] overflow-hidden rounded-[28px] bg-sand sm:aspect-[21/9] sm:min-h-[520px] sm:rounded-[38px]">
+            {STEPS.map((st, i) => (
               <Image
                 key={st.img}
                 src={st.img}
@@ -229,7 +175,7 @@ export default function Journey() {
             ))}
             <div className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/55 to-ink/10 sm:bg-gradient-to-r sm:from-ink/85 sm:via-ink/45 sm:to-transparent" />
 
-            {/* big stage number */}
+            {/* big step number */}
             <span
               aria-hidden
               className="absolute right-6 top-4 font-display text-8xl leading-none text-paper/25 sm:right-10 sm:top-6 sm:text-[9rem]"
@@ -244,7 +190,8 @@ export default function Journey() {
             >
               <div key={active} className="rise max-w-xl">
                 <p className="text-xs font-semibold uppercase tracking-[0.22em] text-gold-soft">
-                  Stage {active + 1} of {STAGES.length}
+                  Step {active + 1} of {STEPS.length} · {s.stage.title} ·{" "}
+                  {s.stage.system}
                 </p>
                 <h3 className="mt-3 flex items-center gap-3 font-display text-4xl leading-tight sm:text-6xl">
                   <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-gold-soft text-ink">
@@ -258,18 +205,48 @@ export default function Journey() {
               </div>
 
               <div className="mt-8">
-                <button
-                  onClick={() => openBooking()}
-                  className="group flex cursor-pointer items-center gap-2 rounded-full bg-gold-soft px-7 py-4 font-semibold text-ink transition hover:bg-paper"
+                <a
+                  href="#free-insight"
+                  className="group inline-flex cursor-pointer items-center gap-2 rounded-full bg-gold-soft px-7 py-4 font-semibold text-ink transition hover:bg-paper"
                 >
-                  Begin your journey
+                  Start with your free snapshot
                   <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
-                </button>
+                </a>
               </div>
             </div>
           </div>
         </Reveal>
       </div>
+
+      {/* The framework in one line */}
+      <Reveal className="mx-auto mt-14 max-w-4xl px-5 text-center sm:px-8">
+        <dl className="grid gap-4 text-sm sm:grid-cols-3">
+          {[
+            ["3 pillars", "Purpose · Presence · Peace"],
+            [
+              "3 stages",
+              "Self-Awareness · Self-Realisation · Self-Actualisation",
+            ],
+            ["3 systems", "Astrology · Psychology · Spirituality"],
+          ].map(([k, v]) => (
+            <div
+              key={k}
+              className="rounded-2xl border border-line bg-paper px-4 py-4"
+            >
+              <dt className="text-xs font-semibold uppercase tracking-[0.22em] text-gold-deep">
+                {k}
+              </dt>
+              <dd className="mt-1.5 text-ink-2">{v}</dd>
+            </div>
+          ))}
+        </dl>
+        <p className="mt-8 text-sm uppercase tracking-[0.28em] text-ink-3">
+          One unified framework
+        </p>
+        <p className="mt-2 font-display text-4xl tracking-[0.12em] text-indigo sm:text-5xl">
+          ASTROTHERAPY
+        </p>
+      </Reveal>
     </section>
   );
 }

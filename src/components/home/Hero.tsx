@@ -35,7 +35,7 @@ function Sparkle({
   );
 }
 
-const LINES = ["Discover.", "Understand.", "Transform."];
+const LINES = ["Purpose.", "Presence.", "Peace."];
 
 export default function Hero() {
   const root = useRef<HTMLElement>(null);
@@ -171,16 +171,16 @@ export default function Hero() {
           </h1>
 
           <p className="hero-fade mt-5 max-w-[16.5rem] text-[15px] leading-relaxed text-indigo/85 sm:mt-6 sm:max-w-md sm:text-[17px] lg:mt-8 lg:text-lg">
-            A holistic journey of self-discovery through the wisdom of
-            Astrology, the depth of Psychology and the light of Spirituality.
+            Inspired living with purpose and peace — a space for self-discovery
+            and conscious living.
           </p>
 
           <div className="hero-fade mt-7 flex flex-col items-start gap-3 sm:mt-9 sm:flex-row sm:items-center sm:gap-4 lg:mt-11">
             <Link
-              href="/report"
+              href="#free-insight"
               className="group inline-flex min-w-[14.5rem] items-center justify-center gap-2.5 rounded-full bg-indigo px-7 py-3.5 text-sm font-semibold text-cream shadow-[0_18px_40px_-18px_rgba(34,26,76,0.75)] transition hover:bg-violet sm:min-w-0 sm:px-8 sm:py-4 sm:text-base"
             >
-              Begin Your Journey
+              Get Your Free Snapshot
               <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
             </Link>
             <Link

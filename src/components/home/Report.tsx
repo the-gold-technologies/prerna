@@ -1,18 +1,21 @@
 "use client";
 
-import React, { useState } from "react";
-import Link from "next/link";
+import React from "react";
 import { useRouter } from "next/navigation";
-import { ArrowRight, RotateCcw } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
 import Reveal from "./Reveal";
 import { useBooking } from "./BookingProvider";
-import { BIRTH_CITIES } from "@/lib/chart";
-import PlaceInput from "../shared/PlaceInput";
 import { Leaves } from "../shared/Ornaments";
 
-const field =
-  "w-full border-b border-line bg-transparent py-2 text-ink outline-none transition placeholder:text-ink-3 focus:border-gold";
-const lbl = "text-[10px] font-semibold uppercase tracking-[0.22em] text-ink-3";
+/* What the report covers: the six Astrotherapy steps. */
+const INSIDE = [
+  ["Know Yourself", "your birth chart, Sun, Moon & Ascendant"],
+  ["Know Your Patterns", "the emotions and choices that repeat"],
+  ["Relationships", "how you connect, and why"],
+  ["Strengths & Powers", "your natural talents and core numbers"],
+  ["Life Direction", "timing for the big decisions ahead"],
+  ["Conscious Living", "simple practices for presence and peace"],
+];
 
 /* The nine grahas, in weekday order. */
 const GRAHAS = ["Su", "Mo", "Ma", "Me", "Ju", "Ve", "Sa", "Ra", "Ke"];
@@ -44,28 +47,12 @@ const META = [
 ];
 
 /*
- * Homepage chart section: the Life Map card beside a short birth-details
- * form. Submitting opens /chart with the chart already cast.
+ * Homepage report section: step 2 of the main path. The Life Map card
+ * beside the ₹499 automated personalised report offer.
  */
 export default function Report() {
   const { openBooking } = useBooking();
   const router = useRouter();
-  const [form, setForm] = useState({ name: "", date: "", time: "", place: "" });
-  const [error, setError] = useState("");
-
-  const go = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!form.date || !form.time)
-      return setError("Please enter your date and time of birth.");
-    const city = BIRTH_CITIES.find(
-      (c) => c.name.toLowerCase() === form.place.trim().toLowerCase()
-    );
-    if (!city)
-      return setError("Please choose your place of birth from the list.");
-    const q = new URLSearchParams({ d: form.date, t: form.time, p: city.name });
-    if (form.name.trim()) q.set("n", form.name.trim());
-    router.push(`/chart?${q.toString()}`);
-  };
 
   return (
     <section
@@ -88,8 +75,8 @@ export default function Report() {
             />
 
             <button
-              onClick={() => router.push("/chart")}
-              aria-label="Your life map: open the birth chart calculator"
+              onClick={() => router.push("/report")}
+              aria-label="Your personalised report: see what is inside"
               className="group relative block w-full cursor-pointer rounded-[26px] border border-line bg-paper p-2.5 text-left shadow-[0_40px_80px_-40px_rgba(34,26,76,0.45)] transition duration-300 hover:-translate-y-1.5 hover:shadow-[0_50px_90px_-40px_rgba(34,26,76,0.55)] sm:p-3"
             >
               {/* Inner gold frame, like a printed page */}
@@ -98,7 +85,7 @@ export default function Report() {
                 <div className="flex items-start justify-between gap-2 sm:gap-4">
                   <div className="min-w-0">
                     <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-gold-deep sm:tracking-[0.28em]">
-                      PRERNA · Your birth chart
+                      PRERNA · Personalised report
                     </p>
                     <p className="mt-1.5 font-display text-[1.65rem] leading-none text-ink sm:text-[2rem]">
                       Your Life Map
@@ -212,7 +199,7 @@ export default function Report() {
 
                 {/* Footer bar */}
                 <div className="mt-5 flex items-center justify-between gap-2 rounded-full bg-ink py-2.5 pl-4 pr-2 text-xs text-paper sm:pl-5 sm:pr-2.5 sm:text-sm">
-                  Opens with your birth details
+                  See what&apos;s inside
                   <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-gold text-ink transition group-hover:translate-x-0.5">
                     <ArrowRight className="h-3.5 w-3.5" />
                   </span>
@@ -227,10 +214,10 @@ export default function Report() {
             >
               <span className="absolute inset-1.5 rounded-full border border-dashed border-gold/50" />
               <span className="font-display text-[12px] leading-tight text-gold-bright sm:text-[13px]">
-                Free
+                ₹499
                 <br />
                 <span className="text-[9px] uppercase tracking-[0.18em] text-paper/70 sm:text-[10px]">
-                  instant
+                  report
                 </span>
               </span>
             </div>
@@ -243,100 +230,58 @@ export default function Report() {
           className="order-1 min-w-0 lg:order-2 lg:col-span-7"
         >
           <p className="eyebrow-lotus text-xs font-semibold uppercase tracking-[0.22em] text-gold-deep sm:tracking-[0.28em]">
-            Your birth chart <span className="text-gold">·</span> Janma Kundali
+            Step 2 <span className="text-gold">·</span> Understand
           </p>
           <h2 className="mt-4 max-w-2xl font-display text-4xl font-normal leading-[1.08] sm:mt-5 sm:text-5xl lg:text-[3.5rem]">
-            Did you know your birth chart holds a map of{" "}
-            <em className="text-astro">your whole life?</em>
+            Your personalised report: <em className="text-astro">the why</em>{" "}
+            behind your snapshot.
           </h2>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-ink-2 sm:mt-5 sm:text-lg">
-            Enter your birth details to see your lagna, planets, nakshatra and
-            dasha periods, free and in seconds.
+            An automated, personalised report built from your birth details and
+            name. It follows the six Astrotherapy steps in clear, simple
+            language.
           </p>
 
-          <form
-            onSubmit={go}
-            className="mt-7 max-w-2xl rounded-[24px] border border-gold/30 bg-paper p-5 shadow-[0_30px_60px_-45px_rgba(34,26,76,0.45)] sm:mt-8 sm:p-7"
-          >
-            <div className="grid gap-x-6 gap-y-5 sm:grid-cols-2">
-              <label className="min-w-0 sm:col-span-2">
-                <span className={lbl}>Name</span>
-                <input
-                  className={field}
-                  value={form.name}
-                  onChange={(e) => setForm({ ...form, name: e.target.value })}
-                  placeholder="Optional"
-                  autoComplete="name"
-                />
-              </label>
-              <label className="min-w-0">
-                <span className={lbl}>Date of birth</span>
-                <input
-                  type="date"
-                  required
-                  min="1900-01-01"
-                  max="2049-12-31"
-                  className={field}
-                  value={form.date}
-                  onChange={(e) => setForm({ ...form, date: e.target.value })}
-                />
-              </label>
-              <label className="min-w-0">
-                <span className={lbl}>Time of birth</span>
-                <input
-                  type="time"
-                  required
-                  className={field}
-                  value={form.time}
-                  onChange={(e) => setForm({ ...form, time: e.target.value })}
-                />
-              </label>
-              <div className="min-w-0 sm:col-span-2">
-                <span className={lbl}>Place of birth</span>
-                <PlaceInput
-                  className={field}
-                  value={form.place}
-                  onChange={(place) => setForm({ ...form, place })}
-                />
-              </div>
-            </div>
-            {error && <p className="mt-4 text-sm text-[#7a2a45]">{error}</p>}
-            <div className="mt-6 flex flex-wrap items-center gap-3">
-              <button
-                type="submit"
-                className="group flex items-center gap-2 rounded-full bg-ink px-7 py-4 font-semibold text-paper shadow-[0_18px_40px_-18px_rgba(34,26,76,0.6)] transition hover:bg-violet"
-              >
-                See my chart
-                <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setForm({ name: "", date: "", time: "", place: "" });
-                  setError("");
-                }}
-                className="flex items-center gap-2 rounded-full border border-indigo/70 bg-cream/40 backdrop-blur-sm px-5 py-4 text-sm font-semibold transition hover:border-ink"
-              >
-                <RotateCcw className="h-4 w-4" /> Clear
-              </button>
-              <Link
-                href="/chart"
-                className="text-sm font-semibold text-ink-2 underline-offset-4 hover:text-ink hover:underline"
-              >
-                Full calculator
-              </Link>
-            </div>
-          </form>
+          <ul className="mt-7 grid max-w-2xl gap-x-6 gap-y-3 sm:grid-cols-2">
+            {INSIDE.map(([title, text]) => (
+              <li key={title} className="flex gap-3">
+                <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-gold-soft text-ink">
+                  <Check className="h-3 w-3" strokeWidth={2.5} />
+                </span>
+                <span className="text-sm leading-relaxed text-ink-2 sm:text-[15px]">
+                  <span className="font-semibold text-ink">{title}</span>:{" "}
+                  {text}
+                </span>
+              </li>
+            ))}
+          </ul>
 
-          <p className="mt-5 text-sm text-ink-3">
-            Want it explained?{" "}
+          <div className="mt-9 flex flex-wrap items-center gap-4">
+            <button
+              type="button"
+              onClick={() => openBooking()}
+              className="group flex items-center gap-2 rounded-full bg-ink px-7 py-4 font-semibold text-paper shadow-[0_18px_40px_-18px_rgba(34,26,76,0.6)] transition hover:bg-violet"
+            >
+              Get my report · ₹499
+              <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
+            </button>
+            <a
+              href="#free-insight"
+              className="text-sm font-semibold text-ink-2 underline-offset-4 hover:text-ink hover:underline"
+            >
+              Not ready? Start with the free snapshot
+            </a>
+          </div>
+
+          <p className="mt-6 text-sm text-ink-3">
+            Step 3 · Transform: want to go deeper?{" "}
             <button
               onClick={() => openBooking()}
               className="font-semibold text-ink underline underline-offset-4"
             >
-              Get your personalised report
-            </button>{" "}
-            with a 1-1 call.
+              Book an optional 1-1 session
+            </button>
+            .
           </p>
         </Reveal>
       </div>

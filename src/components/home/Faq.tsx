@@ -8,12 +8,12 @@ import { Leaves } from "../shared/Ornaments";
 
 const FAQS = [
   {
-    q: "Is the self-assessment really free?",
-    a: "Yes. The numerology calculator and your first insights are completely free. You only pay if you choose a 1-1 consultation or a full personalised report.",
+    q: "Is the snapshot really free?",
+    a: "Yes. Your snapshot (cosmic identity and core numbers) is completely free. You only pay if you choose the personalised report (₹499) or an optional 1-1 session.",
   },
   {
     q: "Why do you ask for my birth time and place?",
-    a: "Vedic astrology calculates your birth chart from the exact moment and location you were born. The more accurate these details are, the more precise your chart and report will be.",
+    a: "Vedic astrology calculates your birth chart from the exact moment and location you were born. Every field is optional, but the more accurate these details are, the more precise your snapshot and report will be.",
   },
   {
     q: "Do I need to believe in astrology to benefit?",

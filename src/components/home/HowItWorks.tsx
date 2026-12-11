@@ -7,18 +7,21 @@ import { Leaves } from "../shared/Ornaments";
 const STEPS = [
   {
     Icon: Sparkles,
-    title: "Start with a free insight",
-    text: "Share a few birth details and instantly receive your numerology profile — a gentle first look at your strengths and tendencies.",
-  },
-  {
-    Icon: CalendarHeart,
-    title: "Talk 1-1 with an expert",
-    text: "Book a private consultation with an astrologer or counsellor, focused on the area of life that matters most to you right now.",
+    title: "Discover",
+    tag: "Free snapshot",
+    text: "Share your birth details and instantly receive your snapshot — your cosmic identity and core numbers, ready to save or share.",
   },
   {
     Icon: ScrollText,
-    title: "Grow with your report",
-    text: "Receive a personalised report with clear recommendations, healing practices and ongoing weekly insights to keep you on track.",
+    title: "Understand",
+    tag: "Personalised report · ₹499",
+    text: "Go deeper with an automated personalised report that explains your patterns, strengths and life direction in clear, simple language.",
+  },
+  {
+    Icon: CalendarHeart,
+    title: "Transform",
+    tag: "Optional 1-1 session",
+    text: "When you're ready, book a private session with an expert to turn your insights into lasting change.",
   },
 ];
 
@@ -47,7 +50,7 @@ export default function HowItWorks() {
         </Reveal>
 
         <ol className="space-y-4">
-          {STEPS.map(({ Icon, title, text }, i) => (
+          {STEPS.map(({ Icon, title, tag, text }, i) => (
             <Reveal as="li" key={title} delay={i * 120}>
               <div className="flex gap-4 rounded-3xl border border-line bg-paper p-5 sm:gap-7 sm:p-8">
                 <div className="flex shrink-0 flex-col items-center">
@@ -57,7 +60,7 @@ export default function HowItWorks() {
                 </div>
                 <div className="min-w-0">
                   <p className="font-display text-base text-gold-deep sm:text-lg">
-                    Step {i + 1}
+                    Step {i + 1} · {tag}
                   </p>
                   <h3 className="font-display text-2xl leading-tight sm:text-3xl">
                     {title}

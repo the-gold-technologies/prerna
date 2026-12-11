@@ -37,7 +37,7 @@ export default function CookieConsent() {
       role="dialog"
       aria-label="Cookie consent"
       aria-live="polite"
-      className="fixed bottom-4 right-4 z-50 w-[calc(100vw-2rem)] max-w-[360px] rounded-2xl border border-gold/60 bg-card p-5 text-ink shadow-[0_25px_60px_-15px_rgba(34,26,76,0.35)] transition-all duration-300 sm:bottom-6 sm:right-6"
+      className="fixed bottom-4 left-4 z-50 w-[calc(100vw-2rem)] max-w-[360px] rounded-2xl border border-gold/60 bg-card p-5 text-ink shadow-[0_25px_60px_-15px_rgba(34,26,76,0.35)] transition-all duration-300 sm:bottom-6 sm:left-6"
     >
       <div className="flex items-start justify-between gap-3">
         <div className="flex items-center gap-2.5">

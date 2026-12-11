@@ -13,7 +13,7 @@ import {
 export const metadata: Metadata = {
   title: "PRERNA · Personalised Vedic Report & Consultation",
   description:
-    "A deep, human reading of your birth chart across career, love, health and your natural strengths. Includes a 1-1 call with our guides.",
+    "An automated, personalised Astrotherapy report on your birth chart and numbers, across career, love, health and your natural strengths, with an optional 1-1 session.",
 };
 
 export default function ReportPage() {
